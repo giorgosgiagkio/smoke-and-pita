@@ -1,0 +1,118 @@
+
+{% extends 'layout.html' %}
+{% load i18n %}
+
+{% block title %}
+    Privacy Policy | SMOKE & PITA
+{% endblock %}
+
+{% block content %}
+
+<section class="legal-section">
+
+    <div class="legal-container">
+
+        <h1>Privacy Policy</h1>
+
+        <p class="legal-intro">
+            Your privacy matters to us.
+        </p>
+
+        <h2>1. About This Website</h2>
+
+        <p>
+            SMOKE & PITA is a demonstration restaurant
+            website developed as a portfolio project.
+        </p>
+
+        <h2>2. Information We Collect</h2>
+
+        <p>
+            When you create an account or place an order,
+            the website may collect the following information:
+        </p>
+
+        <ul>
+            <li>Username</li>
+            <li>Email address, if provided</li>
+            <li>Full name</li>
+            <li>Phone number</li>
+            <li>Delivery address</li>
+            <li>Order history</li>
+        </ul>
+
+        <h2>3. How We Use Your Information</h2>
+
+        <p>
+            This information is used to support website
+            functionality, manage accounts, process
+            demonstration orders and maintain shopping carts.
+        </p>
+
+        <h2>4. Data Security</h2>
+
+        <p>
+            The website uses Django's built-in authentication
+            and security mechanisms to help protect user data.
+        </p>
+
+        <h2>5. Third-Party Services</h2>
+
+        <p>
+            This website embeds Google Maps to display
+            the restaurant location. Google may process
+            information according to its own privacy policy.
+        </p>
+
+        <h2>6. Your Personal Data</h2>
+
+        <p>
+            Users may have rights regarding access,
+            correction and deletion of their personal data
+            under applicable data protection laws.
+        </p>
+
+        <h2>7. Demonstration Purposes</h2>
+
+        <p>
+            Please avoid submitting real personal or
+            sensitive information while testing this website.
+        </p>
+    
+
+                <h2>{% trans "Contact Form" %}</h2>
+
+        <p>
+            {% blocktrans %}
+            When you submit a message through our contact form,
+            we collect your full name, email address, subject,
+            and message.
+            {% endblocktrans %}
+        </p>
+
+        <p>
+            {% blocktrans %}
+            This information is stored in our database and used
+            to respond to your inquiries. Contact messages are
+            also forwarded to our designated email address
+            through Google's email services.
+            {% endblocktrans %}
+        </p>
+
+        <h2>{% trans "Spam Prevention" %}</h2>
+
+        <p>
+            {% blocktrans %}
+            To prevent spam and misuse of our contact form,
+            we limit the number of requests that visitors
+            can submit within a specific period.
+            This may involve the temporary processing of
+            IP addresses or user account identifiers.
+            {% endblocktrans %}
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

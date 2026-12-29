@@ -1,0 +1,219 @@
+
+{% extends 'layout.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}
+    {% trans "Contact" %} | SMOKE &amp; PITA
+{% endblock %}
+
+{% block content %}
+
+<section class="contact-section">
+
+    <!-- CONTACT HEADER -->
+
+    <div class="contact-header">
+
+        <p class="contact-subtitle">
+            {% trans "WE'D LOVE TO HEAR FROM YOU" %}
+        </p>
+
+        <h1>{% trans "GET IN TOUCH" %}</h1>
+
+        <p>
+            {% trans "Have a question? We're here to help." %}
+        </p>
+
+    </div>
+
+    <div class="contact-container">
+
+        <!-- CONTACT INFORMATION -->
+
+        <div class="contact-info-card">
+
+            <h2>{% trans "Contact Information" %}</h2>
+
+            <div class="contact-info-item">
+
+                <span class="contact-icon">☎</span>
+
+                <div>
+                    <h3>{% trans "Call Us" %}</h3>
+
+                    <a href="tel:+306949920632">
+                        +30 694 992 0632
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="contact-info-item">
+
+                <span class="contact-icon">✉</span>
+
+                <div>
+                    <h3>{% trans "Email Us" %}</h3>
+
+                    <a href="mailto:giwrgosgiagkio@gmail.com">
+                        giwrgosgiagkio@gmail.com
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="contact-info-item">
+
+                <span class="contact-icon">◷</span>
+
+                <div>
+                    <h3>{% trans "Opening Hours" %}</h3>
+
+                    <p>{% trans "Monday - Sunday" %}</p>
+
+                    <p class="contact-hours">
+                        12:00 - 00:00
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="contact-info-item">
+
+                <span class="contact-icon">⌖</span>
+
+                <div>
+
+                    <h3>{% trans "Visit Us" %}</h3>
+
+                    <p>
+                        Ioanni Konstantinidi,<br>
+                        Kato Gouves, Heraklion,<br>
+                        Crete, Greece
+                    </p>
+
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=35.33410191353217,25.305064333250474"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="contact-directions">
+
+                        {% trans "GET DIRECTIONS" %} ↗
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTACT FORM -->
+
+        <div class="contact-form-card">
+
+            <h2>{% trans "Send Us a Message" %}</h2>
+
+            <form id="contact-form"
+                  method="post"
+                  action="{% url 'contact-message-create' %}"
+                  data-api-url="{% url 'contact-message-create' %}">
+
+                {% csrf_token %}
+
+                <div class="contact-form-group">
+
+                    <label for="full_name">
+                        {% trans "Full Name" %}
+                    </label>
+
+                    <input type="text"
+                           id="full_name"
+                           name="full_name"
+                           maxlength="150"
+                           placeholder="{% trans 'Your full name' %}"
+                           required>
+
+                </div>
+
+                <div class="contact-form-group">
+
+                    <label for="email">
+                        {% trans "Email Address" %}
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           maxlength="254"
+                           placeholder="{% trans 'Your email address' %}"
+                           required>
+
+                </div>
+
+                <div class="contact-form-group">
+
+                    <label for="subject">
+                        {% trans "Subject" %}
+                    </label>
+
+                    <input type="text"
+                           id="subject"
+                           name="subject"
+                           maxlength="200"
+                           placeholder="{% trans 'How can we help?' %}"
+                           required>
+
+                </div>
+
+                <div class="contact-form-group">
+
+                    <label for="message">
+                        {% trans "Message" %}
+                    </label>
+
+                    <textarea id="message"
+                              name="message"
+                              rows="6"
+                              minlength="10"
+                              maxlength="3000"
+                              placeholder="{% trans 'Write your message...' %}"
+                              required></textarea>
+
+                </div>
+
+                <p class="contact-privacy">
+                    {% trans "Your information will be used to respond to your inquiry." %}
+
+                    <a href="{% url 'privacy_policy' %}">
+                        {% trans "Privacy Policy" %}
+                    </a>
+                </p>
+
+                <button type="submit"
+                        class="contact-submit-btn"
+                        id="contact-submit-btn">
+
+                    {% trans "SEND MESSAGE" %}
+
+                </button>
+
+                <div id="contact-feedback"
+                     role="status"
+                     aria-live="polite"></div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+{% block extra_js %}
+
+    <script src="{% static 'js/contact.js' %}" defer></script>
+
+{% endblock %}

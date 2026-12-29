@@ -1,0 +1,62 @@
+
+{% extends 'orders/emails/base_email.html' %}
+
+{% block content %}
+
+<div style="text-align:center; margin-bottom:30px;">
+
+    <h2 style="color:#D6AD55; font-size:26px; letter-spacing:2px;">
+
+        ORDER CONFIRMED
+
+    </h2>
+
+    <span style="display:inline-block; background-color:#2563EB; color:#ffffff; padding:7px 18px; border-radius:20px; font-size:12px; font-weight:bold;">
+
+        CONFIRMED
+
+    </span>
+
+</div>
+
+<p>
+
+    Hello <strong>{{ order.customer_name }}</strong>,
+
+</p>
+
+<p>
+
+    Great news! Your order has been accepted by our restaurant.
+
+</p>
+
+<p>
+
+    Our kitchen team will start preparing your delicious meal shortly.
+
+</p>
+
+{% include 'orders/emails/order_summary.html' %}
+
+<p>
+
+    <strong>Delivery Address:</strong><br>
+
+    {{ order.customer_address }}
+
+</p>
+
+<p>
+
+    We will notify you as soon as your order is ready for delivery.
+
+</p>
+
+<p style="color:#D6AD55; font-weight:bold;">
+
+    Get ready to taste the fire!
+
+</p>
+
+{% endblock %}

@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Reservation Cancelled</title>
+</head>
+
+<body style="margin:0; padding:0; background:#eeeeee;
+             font-family:Arial,sans-serif;">
+
+    <table role="presentation" width="100%"
+           cellspacing="0" cellpadding="0">
+
+        <tr>
+            <td align="center" style="padding:25px 10px;">
+
+                <table role="presentation" width="600"
+                       cellspacing="0" cellpadding="0"
+                       style="width:100%; max-width:600px;
+                       background:#242424; color:#ffffff;
+                       border-radius:12px;">
+
+                    <!-- HEADER -->
+
+                    <tr>
+                        <td align="center"
+                            style="background:#1c1c1c;
+                            padding:35px 20px;
+                            border-bottom:3px solid #D6AD55;">
+
+                            <h1 style="margin:0; color:#ffffff;">
+
+                                SMOKE
+                                <span style="color:#D6AD55;">&amp;</span>
+                                PITA
+
+                            </h1>
+
+                            <p style="color:#D6AD55;
+                                      font-size:11px;
+                                      letter-spacing:2px;">
+
+                                AUTHENTIC GREEK STREET FOOD
+
+                            </p>
+
+                        </td>
+                    </tr>
+
+
+                    <!-- MAIN CONTENT -->
+
+                    <tr>
+                        <td style="padding:35px 25px;">
+
+                            <h2 style="text-align:center;
+                                       color:#ef9a9a;">
+
+                                RESERVATION CANCELLED
+
+                            </h2>
+
+                            <p style="text-align:center;
+                                      color:#BDBDBD;">
+
+                                Reservation #{{ reservation.id }}
+
+                            </p>
+
+                            <p style="margin-top:30px;">
+
+                                Hello {{ reservation.full_name }},
+
+                            </p>
+
+                            <p style="color:#dddddd;
+                                      line-height:1.7;">
+
+                                Your reservation at SMOKE &amp; PITA
+                                has been successfully cancelled.
+
+                            </p>
+
+
+                            <!-- RESERVATION DETAILS -->
+
+                            <table role="presentation" width="100%"
+                                   cellspacing="0" cellpadding="15"
+                                   style="background:#303030;
+                                   border-radius:8px;
+                                   margin:25px 0;">
+
+                                <tr>
+                                    <td style="color:#D6AD55;
+                                               border-bottom:1px solid #505050;">
+                                        Reservation Date
+                                    </td>
+
+                                    <td align="right"
+                                        style="color:#ffffff;
+                                        border-bottom:1px solid #505050;">
+                                        {{ reservation_date }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td style="color:#D6AD55;
+                                               border-bottom:1px solid #505050;">
+                                        Time
+                                    </td>
+
+                                    <td align="right"
+                                        style="color:#ffffff;
+                                        border-bottom:1px solid #505050;">
+                                        {{ start_time }} - {{ end_time }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td style="color:#D6AD55;
+                                               border-bottom:1px solid #505050;">
+                                        Guests
+                                    </td>
+
+                                    <td align="right"
+                                        style="color:#ffffff;
+                                        border-bottom:1px solid #505050;">
+                                        {{ reservation.number_of_guests }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td style="color:#D6AD55;">
+                                        Status
+                                    </td>
+
+                                    <td align="right"
+                                        style="color:#ef9a9a;
+                                               font-weight:bold;">
+
+                                        Cancelled
+
+                                    </td>
+                                </tr>
+
+                            </table>
+
+                            <p style="color:#dddddd;
+                                      line-height:1.7;">
+
+                                We are sorry you won't be joining
+                                us this time.
+
+                                We hope to welcome you again soon!
+
+                            </p>
+
+                            <p style="color:#BDBDBD;">
+
+                                Thank you for choosing SMOKE &amp; PITA.
+
+                            </p>
+
+                        </td>
+                    </tr>
+
+
+                    <!-- FOOTER -->
+
+                    <tr>
+                        <td align="center"
+                            style="background:#1c1c1c;
+                            padding:30px 20px;
+                            border-top:1px solid #444444;">
+
+                            <h3 style="color:#D6AD55; margin:0;">
+                                SMOKE &amp; PITA
+                            </h3>
+
+                            <p style="color:#BDBDBD; font-size:13px;">
+                                Kato Gouves, Heraklion, Crete, Greece
+                            </p>
+
+                            <p style="color:#BDBDBD; font-size:13px;">
+                                Daily: 12:00 - 00:00
+                            </p>
+
+                            <p style="color:#888888; font-size:11px;">
+                                &copy; {% now "Y" %} SMOKE &amp; PITA.
+                                All rights reserved.
+                            </p>
+
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+
+    </table>
+
+</body>
+</html>

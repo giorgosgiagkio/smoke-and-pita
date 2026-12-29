@@ -1,0 +1,50 @@
+
+{% extends 'layout.html' %}
+{% load i18n %}
+
+{% block title %}Order Successful | SMOKE & PITA{% endblock %}
+
+{% block content %}
+<section class="order-success-section">
+
+    <div class="success-icon">✓</div>
+
+    <h1>{% trans "Thank You for Your Order!" %}</h1>
+
+    <p>{% trans "Your order has been successfully placed." %}</p>
+
+    <div class="order-details">
+        <h2>{% trans "Order Details" %}</h2>
+
+        <p>
+            <strong>{% trans "Order Number:" %}</strong>
+            #{{ order.id }}
+        </p>
+
+        <p>
+            <strong>{% trans "Customer:" %}</strong>
+            {{ order.customer_name }}
+        </p>
+
+        <p>
+            <strong>{% trans "Delivery Address:" %}</strong>
+            {{ order.customer_address }}
+        </p>
+
+        <p>
+            <strong>{% trans "Phone:" %}</strong>
+            {{ order.customer_phone }}
+        </p>
+
+        <p>
+            <strong>{% trans "Total:" %}</strong>
+            €{{ order.total_price|floatformat:2 }}
+        </p>
+    </div>
+
+    <a href="{% url 'menu' %}" class="continue-shopping-btn">
+        {% trans "Back to Menu" %}
+    </a>
+
+</section>
+{% endblock %}

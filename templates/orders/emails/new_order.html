@@ -1,0 +1,160 @@
+
+{% extends 'orders/emails/base_email.html' %}
+{% load tz %}
+
+{% block content %}
+
+<div style="text-align:center; margin-bottom:30px;">
+
+    <h2 style="color:#D6AD55; font-size:26px; letter-spacing:2px;">
+
+        NEW ORDER RECEIVED
+
+    </h2>
+
+    <span style="display:inline-block; background-color:#D6AD55; color:#171717; padding:7px 18px; border-radius:20px; font-size:12px; font-weight:bold;">
+
+        ACTION REQUIRED
+
+    </span>
+
+</div>
+
+<p>
+
+    A new order has been placed through the SMOKE &amp; PITA ordering system.
+
+</p>
+
+<!-- ORDER INFORMATION -->
+
+<div style="background-color:#303030; padding:20px; border-radius:8px; margin:25px 0;">
+
+    <h3 style="color:#D6AD55; margin-top:0;">
+
+        Order Information
+
+    </h3>
+
+    <p>
+
+        <strong>Order ID:</strong>
+
+        #{{ order.id }}
+
+    </p>
+
+    <p>
+
+        <strong>Created At:</strong>
+
+        {{ order.created_at|localtime|date:"d/m/Y H:i" }}
+
+    </p>
+
+    <p>
+
+        <strong>Status:</strong>
+
+        <span style="color:#D6AD55;">
+
+            Pending
+
+        </span>
+
+    </p>
+
+    <p>
+
+        <strong>Customer Type:</strong>
+
+        {% if order.customer %}
+
+            Registered Customer
+
+        {% else %}
+
+            Guest Customer
+
+        {% endif %}
+
+    </p>
+
+</div>
+
+<!-- CUSTOMER INFORMATION -->
+
+<div style="background-color:#303030; padding:20px; border-radius:8px; margin:25px 0;">
+
+    <h3 style="color:#D6AD55; margin-top:0;">
+
+        Customer Information
+
+    </h3>
+
+    <p>
+
+        <strong>Name:</strong><br>
+
+        {{ order.customer_name }}
+
+    </p>
+
+    <p>
+
+        <strong>Email:</strong><br>
+
+        {{ order.customer_email }}
+
+    </p>
+
+    <p>
+
+        <strong>Phone:</strong><br>
+
+        {{ order.customer_phone }}
+
+    </p>
+
+    <p>
+
+        <strong>Delivery Address:</strong><br>
+
+        {{ order.customer_address }}
+
+    </p>
+
+    <p>
+
+        <strong>Delivery Time:</strong><br>
+
+        {{ order.get_delivery_time_display }}
+
+    </p>
+
+</div>
+
+<!-- ORDER ITEMS -->
+
+{% include 'orders/emails/order_summary.html' %}
+
+<!-- ACTION REQUIRED -->
+
+<div style="background-color:#303030; border-left:4px solid #D6AD55; padding:20px; border-radius:6px; margin-top:25px;">
+
+    <h3 style="color:#D6AD55; margin-top:0;">
+
+        Action Required
+
+    </h3>
+
+    <p style="margin-bottom:0;">
+
+        Please open the Owner Dashboard to review,
+        confirm and manage this order.
+
+    </p>
+
+</div>
+
+{% endblock %}

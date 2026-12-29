@@ -1,0 +1,642 @@
+
+{% extends 'dashboard/layout.html' %}
+{% load static %}
+
+{% block title %}
+    Dashboard Overview
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-heading">
+
+    <p class="dashboard-eyebrow">
+        RESERVATION ANALYTICS
+    </p>
+
+    <h1>Dashboard Overview</h1>
+
+    <p>
+        Welcome back, {{ user.username }}.
+        Monitor your restaurant's reservation activity.
+    </p>
+
+</section>
+
+
+<!-- STATISTICS CARDS -->
+
+<div class="dashboard-stats-grid">
+
+    <article class="dashboard-stat-card">
+
+        <span class="stat-icon">▣</span>
+
+        <p>Today's Reservations</p>
+
+        <h2>{{ today_count }}</h2>
+
+        <small>Reservations scheduled today</small>
+
+    </article>
+
+
+    <article class="dashboard-stat-card">
+
+        <span class="stat-icon">♙</span>
+
+        <p>Today's Guests</p>
+
+        <h2>{{ today_guests }}</h2>
+
+        <small>Expected guests today</small>
+
+    </article>
+
+
+    <article class="dashboard-stat-card">
+
+        <span class="stat-icon">▥</span>
+
+        <p>Last 7 Days</p>
+
+        <h2>{{ weekly_count }}</h2>
+
+        <small>Weekly reservation activity</small>
+
+    </article>
+
+
+    <article class="dashboard-stat-card">
+
+        <span class="stat-icon">▦</span>
+
+        <p>This Month</p>
+
+        <h2>{{ monthly_count }}</h2>
+
+        <small>Monthly reservations</small>
+
+    </article>
+
+
+    <article class="dashboard-stat-card">
+
+        <span class="stat-icon">▤</span>
+
+        <p>This Year</p>
+
+        <h2>{{ yearly_count }}</h2>
+
+        <small>Reservations in {{ current_year }}</small>
+
+    </article>
+
+
+    <article class="dashboard-stat-card">
+
+        <span class="stat-icon">Σ</span>
+
+        <p>Total Reservations</p>
+
+        <h2>{{ total_count }}</h2>
+
+        <small>Confirmed and completed, all time</small>
+
+    </article>
+
+
+    <article class="dashboard-stat-card">
+
+        <span class="stat-icon">◷</span>
+
+        <p>Pending Reservations</p>
+
+        <h2>{{ pending_count }}</h2>
+
+        <small>Awaiting confirmation</small>
+
+    </article>
+
+
+    <article class="dashboard-stat-card">
+
+        <span class="stat-icon">%</span>
+
+        <p>Cancellation Rate</p>
+
+        <h2>{{ cancellation_rate }}%</h2>
+
+        <small>All-time cancellation percentage</small>
+
+    </article>
+
+</div>
+
+
+<!-- WEEKLY CHART -->
+
+<section class="dashboard-panel analytics-panel">
+
+    <div class="dashboard-panel-header">
+
+        <h2>Reservations — Last 7 Days</h2>
+
+        <p>Daily reservation activity</p>
+
+    </div>
+
+    <div class="dashboard-chart">
+
+        <canvas id="dailyReservationsChart"></canvas>
+
+    </div>
+
+</section>
+
+
+<!-- ADVANCED RESERVATION ANALYTICS -->
+
+<section class="dashboard-panel analytics-panel">
+
+    <div class="dashboard-panel-header">
+
+        <h2>Reservation Performance</h2>
+
+        <p>Analyze your restaurant's reservation activity</p>
+
+    </div>
+
+    <!-- FILTERS -->
+
+    <form method="get" class="analytics-filters">
+
+        <div class="analytics-filter-group">
+
+            <label for="analytics-year">Year</label>
+
+            <select name="year" id="analytics-year">
+
+                {% for year in available_years %}
+
+                    <option value="{{ year }}"
+                        {% if year == analytics.selected_year %}
+                            selected
+                        {% endif %}>
+
+                        {{ year }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="analytics-filter-group">
+
+            <label for="analytics-month">Month</label>
+
+            <select name="month" id="analytics-month">
+
+                {% for number, name in available_months %}
+
+                    <option value="{{ number }}"
+                        {% if number == analytics.selected_month %}
+                            selected
+                        {% endif %}>
+
+                        {{ name }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <button type="submit" class="analytics-filter-btn">
+
+            Apply Filters
+
+        </button>
+
+        <a href="{% url 'dashboard:overview' %}"
+           class="analytics-reset-btn">
+
+            Reset
+
+        </a>
+
+    </form>
+
+
+    <!-- MONTHLY COMPARISON -->
+
+    <div class="analytics-comparison-grid">
+
+        <article class="analytics-comparison-card">
+
+            <p>
+                {{ analytics.selected_month_name }}
+                {{ analytics.selected_year }}
+            </p>
+
+            <h2>{{ analytics.current_count }}</h2>
+
+            <small>Reservations</small>
+
+        </article>
+
+
+        <article class="analytics-comparison-card">
+
+            <p>
+                {{ analytics.previous_month_name }}
+                {{ analytics.previous_year }}
+            </p>
+
+            <h2>{{ analytics.previous_count }}</h2>
+
+            <small>Previous month</small>
+
+        </article>
+
+
+        <article class="analytics-comparison-card">
+
+            <p>Monthly Growth</p>
+
+            {% if analytics.monthly_growth == None %}
+
+                <h2>—</h2>
+
+                <small>No comparison baseline</small>
+
+            {% elif analytics.monthly_growth > 0 %}
+
+                <h2 class="growth-positive">
+
+                    +{{ analytics.monthly_growth }}%
+
+                </h2>
+
+                <small>Compared to previous month</small>
+
+            {% elif analytics.monthly_growth < 0 %}
+
+                <h2 class="growth-negative">
+
+                    {{ analytics.monthly_growth }}%
+
+                </h2>
+
+                <small>Compared to previous month</small>
+
+            {% else %}
+
+                <h2>0%</h2>
+
+                <small>No change</small>
+
+            {% endif %}
+
+        </article>
+
+
+        <article class="analytics-comparison-card">
+
+            <p>Average Guests</p>
+
+            <h2>{{ analytics.average_guests }}</h2>
+
+            <small>Guests per reservation</small>
+
+        </article>
+
+    </div>
+
+    <!-- ATTENDANCE & BOOKING PERFORMANCE -->
+
+    <div class="dashboard-panel-header" style="margin-top: 28px;">
+        <h2>Attendance &amp; Booking Performance</h2>
+        <p>{{ analytics.selected_month_name }} {{ analytics.selected_year }}</p>
+    </div>
+
+    <div class="analytics-comparison-grid">
+        <article class="analytics-comparison-card">
+            <p>Total Bookings</p>
+            <h2 style="color: #D6AD55;">{{ analytics.total_bookings }}</h2>
+            <small>All reservation statuses</small>
+        </article>
+
+        <article class="analytics-comparison-card">
+            <p>Completed Reservations</p>
+            <h2 style="color: #90CAF9;">{{ analytics.completed_count }}</h2>
+            <small>Completed visits</small>
+        </article>
+
+        <article class="analytics-comparison-card">
+            <p>No Show Reservations</p>
+            <h2 style="color: #E6A15C;">{{ analytics.no_show_count }}</h2>
+            <small>Missed reservations</small>
+        </article>
+
+        <article class="analytics-comparison-card">
+            <p>No Show Rate</p>
+            <h2 style="color: #E6A15C;">{% if analytics.no_show_rate == None %}N/A{% else %}{{ analytics.no_show_rate }}%{% endif %}</h2>
+            <small>Of resolved visits</small>
+        </article>
+
+        <article class="analytics-comparison-card">
+            <p>Attendance Rate</p>
+            <h2 style="color: #81C784;">{% if analytics.attendance_rate == None %}N/A{% else %}{{ analytics.attendance_rate }}%{% endif %}</h2>
+            <small>Of resolved visits</small>
+        </article>
+
+        <article class="analytics-comparison-card">
+            <p>Cancellation Rate</p>
+            <h2 style="color: #EF9A9A;">{% if analytics.cancellation_rate == None %}N/A{% else %}{{ analytics.cancellation_rate }}%{% endif %}</h2>
+            <small>Of all monthly bookings</small>
+        </article>
+
+    </div>
+
+    {% if analytics.resolved_visits > 0 %}
+        <div style="margin-top: 24px;">
+            <p>Attendance — {{ analytics.resolved_visits }} resolved visits</p>
+            <div role="img" aria-label="Attendance {{ analytics.attendance_rate }}%, No Show {{ analytics.no_show_rate }}%"
+                 style="display: flex; height: 12px; border-radius: 8px; overflow: hidden; background: #444444;">
+                <div style="width: {{ analytics.attendance_rate|stringformat:'f' }}%; background: #81C784;"></div>
+                <div style="width: {{ analytics.no_show_rate|stringformat:'f' }}%; background: #E6A15C;"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; margin-top: 8px;">
+                <small style="color: #81C784;">Completed: {{ analytics.attendance_rate }}%</small>
+                <small style="color: #E6A15C;">No Show: {{ analytics.no_show_rate }}%</small>
+            </div>
+        </div>
+    {% else %}
+        <p style="margin-top: 20px; color: #BDBDBD;">No resolved visits for the selected month.</p>
+    {% endif %}
+
+</section>
+
+
+<!-- ADVANCED CHARTS -->
+
+<div class="dashboard-panels analytics-panel">
+
+    <!-- WEEKDAY CHART -->
+
+    <section class="dashboard-panel">
+
+        <div class="dashboard-panel-header">
+
+            <h2>Reservations by Day</h2>
+
+            <p>
+                {{ analytics.selected_month_name }}
+                {{ analytics.selected_year }}
+            </p>
+
+        </div>
+
+        <div class="dashboard-chart">
+
+            <canvas id="weekdayReservationsChart"></canvas>
+
+        </div>
+
+        <div class="busiest-month">
+
+            <span class="busiest-month-icon">★</span>
+
+            <div>
+
+                <p>Busiest Day</p>
+
+                <h3>
+                    {{ analytics.busiest_day|default:"No data available" }}
+                </h3>
+
+                <small>
+                    {{ analytics.busiest_day_count }} reservations
+                </small>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOURLY CHART -->
+
+    <section class="dashboard-panel">
+
+        <div class="dashboard-panel-header">
+
+            <h2>Peak Reservation Hours</h2>
+
+            <p>
+                {{ analytics.selected_month_name }}
+                {{ analytics.selected_year }}
+            </p>
+
+        </div>
+
+        <div class="dashboard-chart">
+
+            <canvas id="hourlyReservationsChart"></canvas>
+
+        </div>
+
+        <div class="busiest-month">
+
+            <span class="busiest-month-icon">◷</span>
+
+            <div>
+
+                <p>Peak Hour</p>
+
+                <h3>
+                    {{ analytics.peak_hour|default:"No data available" }}
+                </h3>
+
+                <small>
+                    {{ analytics.peak_hour_count }} reservations
+                </small>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- MONTHLY CHART -->
+
+<section class="dashboard-panel analytics-panel">
+
+    <div class="dashboard-panel-header">
+
+        <h2>Monthly Reservations — {{ analytics.selected_year }}</h2>
+        
+        <p>Compare reservation activity across months</p>
+
+    </div>
+
+    <div class="dashboard-chart monthly-chart">
+
+        <canvas id="monthlyReservationsChart"></canvas>
+
+    </div>
+
+
+    <!-- BUSIEST MONTH -->
+
+    <div class="busiest-month">
+
+        <span class="busiest-month-icon">★</span>
+
+        <div>
+
+            <p>Busiest Month</p>
+
+            {% if busiest_month %}
+
+                <h3>{{ busiest_month }}</h3>
+
+                <small>
+                    {{ busiest_month_count }} reservations
+                </small>
+
+            {% else %}
+
+                <h3>No data available</h3>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LOWER PANELS -->
+
+<div class="dashboard-panels">
+
+
+    <!-- RESERVATION STATUS -->
+
+    <section class="dashboard-panel">
+
+        <div class="dashboard-panel-header">
+
+            <h2>Reservation Status</h2>
+
+            <p>All-time reservation distribution</p>
+
+        </div>
+
+        <div class="dashboard-chart status-chart">
+
+            <canvas id="reservationStatusChart"></canvas>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECENT RESERVATIONS -->
+
+    <section class="dashboard-panel">
+
+        <div class="dashboard-panel-header">
+
+            <h2>Recent Reservations</h2>
+
+            <p>Latest reservation activity</p>
+
+        </div>
+
+        <div class="dashboard-reservation-list">
+
+            {% for reservation in recent_reservations %}
+
+                <article class="dashboard-reservation-item">
+
+                    <div class="dashboard-reservation-info">
+
+                        <h3>{{ reservation.full_name }}</h3>
+
+                        <p>
+                            {{ reservation.start_time|date:"d/m/Y" }}
+                            ·
+                            {{ reservation.start_time|time:"H:i" }}
+                        </p>
+
+                        <small>
+                            {{ reservation.number_of_guests }} guests
+                            · Table {{ reservation.table.table_number }}
+                        </small>
+
+                    </div>
+
+                    <span class="dashboard-status {{ reservation.status }}">
+
+                        {{ reservation.get_status_display }}
+
+                    </span>
+
+                </article>
+
+            {% empty %}
+
+                <div class="dashboard-empty-state">
+
+                    No reservations available.
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- SAFE JSON DATA -->
+
+{{ daily_labels|json_script:"daily-labels" }}
+{{ daily_values|json_script:"daily-values" }}
+
+{{ analytics.monthly_labels|json_script:"monthly-labels" }}
+{{ analytics.monthly_values|json_script:"monthly-values" }}
+
+{{ status_labels|json_script:"status-labels" }}
+{{ status_values|json_script:"status-values" }}
+{{ analytics.weekday_labels|json_script:"weekday-labels" }}
+{{ analytics.weekday_values|json_script:"weekday-values" }}
+
+{{ analytics.hourly_labels|json_script:"hourly-labels" }}
+{{ analytics.hourly_values|json_script:"hourly-values" }}
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+
+<script src="{% static 'js/dashboard.js' %}" defer></script>
+
+{% endblock %}

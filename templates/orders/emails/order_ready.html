@@ -1,0 +1,64 @@
+
+{% extends 'orders/emails/base_email.html' %}
+
+{% block content %}
+
+<div style="text-align:center; margin-bottom:30px;">
+
+    <h2 style="color:#D6AD55; font-size:26px; letter-spacing:2px;">
+
+        YOUR ORDER IS READY
+
+    </h2>
+
+    <span style="display:inline-block; background-color:#16A34A; color:#ffffff; padding:7px 18px; border-radius:20px; font-size:12px; font-weight:bold;">
+
+        READY
+
+    </span>
+
+</div>
+
+<p>
+
+    Hello <strong>{{ order.customer_name }}</strong>,
+
+</p>
+
+<p>
+
+    Your meal has been freshly prepared and is now ready for delivery!
+
+</p>
+
+{% include 'orders/emails/order_summary.html' %}
+
+<p>
+
+    <strong>Delivery Address:</strong><br>
+
+    {{ order.customer_address }}
+
+</p>
+
+<p>
+
+    <strong>Contact Phone:</strong><br>
+
+    {{ order.customer_phone }}
+
+</p>
+
+<p>
+
+    Please make sure you are available to receive your order.
+
+</p>
+
+<p style="color:#D6AD55; font-weight:bold;">
+
+    Fresh, hot and ready to enjoy!
+
+</p>
+
+{% endblock %}

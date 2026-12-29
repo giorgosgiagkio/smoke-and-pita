@@ -1,0 +1,519 @@
+
+{% extends 'dashboard/layout.html' %}
+{% load tz %}
+
+{% block title %}
+    Product Management
+{% endblock %}
+
+{% block content %}
+
+<!-- ===================================
+     PAGE HEADING
+==================================== -->
+
+<section class="dashboard-heading">
+
+    <div class="product-heading-row">
+
+        <div>
+
+            <p class="dashboard-eyebrow">
+                RESTAURANT MANAGEMENT
+            </p>
+
+            <h1>Product Management</h1>
+
+            <p>
+                Manage your restaurant menu,
+                prices and product availability.
+            </p>
+
+        </div>
+
+        <a href="{% url 'dashboard:product-create' %}"
+           class="dashboard-primary-btn">
+
+            + Add Product
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ===================================
+     PRODUCT STATISTICS
+==================================== -->
+
+<div class="dashboard-stats-grid product-stats-grid">
+
+    <article class="dashboard-stat-card">
+
+        <p>Total Products</p>
+
+        <h2>{{ statistics.total_products }}</h2>
+
+    </article>
+
+    <article class="dashboard-stat-card">
+
+        <p>Available Products</p>
+
+        <h2>{{ statistics.available_products }}</h2>
+
+    </article>
+
+    <article class="dashboard-stat-card">
+
+        <p>Unavailable Products</p>
+
+        <h2>{{ statistics.unavailable_products }}</h2>
+
+    </article>
+
+    <article class="dashboard-stat-card">
+
+        <p>Products On Offer</p>
+
+        <h2>{{ statistics.offer_products }}</h2>
+
+    </article>
+
+</div>
+
+
+<!-- ===================================
+     PRODUCT MANAGEMENT PANEL
+==================================== -->
+
+<section class="dashboard-panel product-management-panel">
+
+    <div class="dashboard-panel-header">
+
+        <h2>Restaurant Products</h2>
+
+        <p>
+            {{ filtered_count }} matching products
+        </p>
+
+    </div>
+
+
+    <!-- ===================================
+         SEARCH AND FILTERS
+    ==================================== -->
+
+    <form
+        method="get"
+        action="{% url 'dashboard:products' %}"
+        class="product-filters"
+    >
+
+        <!-- SEARCH -->
+
+        <div class="dashboard-form-group">
+
+            <label for="product-search">
+                Search Products
+            </label>
+
+            <input
+                type="text"
+                id="product-search"
+                name="search"
+                class="dashboard-form-input"
+                value="{{ search_query }}"
+                placeholder="Product ID, name or description"
+                autocomplete="off"
+            >
+
+        </div>
+
+
+        <!-- CATEGORY -->
+
+        <div class="dashboard-form-group">
+
+            <label for="product-category">
+                Category
+            </label>
+
+            <select
+                id="product-category"
+                name="category"
+                class="dashboard-form-input"
+            >
+
+                <option value="">
+                    All Categories
+                </option>
+
+                {% for value, label in category_choices %}
+
+                    <option
+                        value="{{ value }}"
+                        {% if selected_category == value %}
+                            selected
+                        {% endif %}
+                    >
+                        {{ label }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- AVAILABILITY -->
+
+        <div class="dashboard-form-group">
+
+            <label for="product-availability">
+                Availability
+            </label>
+
+            <select
+                id="product-availability"
+                name="availability"
+                class="dashboard-form-input"
+            >
+
+                <option value="">
+                    All Products
+                </option>
+
+                <option
+                    value="available"
+                    {% if selected_availability == 'available' %}
+                        selected
+                    {% endif %}
+                >
+                    Available
+                </option>
+
+                <option
+                    value="unavailable"
+                    {% if selected_availability == 'unavailable' %}
+                        selected
+                    {% endif %}
+                >
+                    Unavailable
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- OFFER FILTER -->
+
+        <div class="dashboard-form-group">
+
+            <label for="product-offer">
+                Offers
+            </label>
+
+            <select
+                id="product-offer"
+                name="offer"
+                class="dashboard-form-input"
+            >
+
+                <option value="">
+                    All Prices
+                </option>
+
+                <option
+                    value="on_offer"
+                    {% if selected_offer == 'on_offer' %}
+                        selected
+                    {% endif %}
+                >
+                    On Offer
+                </option>
+
+                <option
+                    value="regular"
+                    {% if selected_offer == 'regular' %}
+                        selected
+                    {% endif %}
+                >
+                    Regular Price
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- FILTER BUTTONS -->
+
+        <div class="product-filter-actions">
+
+            <button
+                type="submit"
+                class="dashboard-primary-btn"
+            >
+                Apply Filters
+            </button>
+
+            <a
+                href="{% url 'dashboard:products' %}"
+                class="dashboard-secondary-btn"
+            >
+                Reset
+            </a>
+
+        </div>
+
+    </form>
+
+
+    <!-- ===================================
+         PRODUCT LIST
+    ==================================== -->
+
+    <div class="dashboard-product-list">
+
+        {% for product in products %}
+
+            <article class="dashboard-product-card">
+
+                <!-- PRODUCT IMAGE -->
+
+                <div class="dashboard-product-image">
+
+                    {% if product.image %}
+
+                        <img
+                            src="{{ product.image.url }}"
+                            alt="{{ product.name }}"
+                            loading="lazy"
+                        >
+
+                    {% else %}
+
+                        <div class="product-image-placeholder">
+                            No Image
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- PRODUCT INFORMATION -->
+
+                <div class="dashboard-product-info">
+
+                    <div class="product-card-heading">
+
+                        <h3>{{ product.name }}</h3>
+
+                        <span class="product-id">
+                            #{{ product.id }}
+                        </span>
+
+                    </div>
+
+                    <span class="product-category">
+                        {{ product.get_category_display }}
+                    </span>
+
+                    <p class="product-description">
+                        {{ product.description|truncatechars:180 }}
+                    </p>
+
+
+                    <!-- PRODUCT PRICE -->
+
+                    <div class="dashboard-product-price">
+
+                        {% if product.is_on_offer and product.offer_price != None %}
+
+                            <span class="product-old-price">
+                                €{{ product.price|floatformat:2 }}
+                            </span>
+
+                            <span class="product-offer-price">
+                                €{{ product.offer_price|floatformat:2 }}
+                            </span>
+
+                            <span class="product-offer-badge">
+                                ON OFFER
+                            </span>
+
+                        {% else %}
+
+                            <span class="product-regular-price">
+                                €{{ product.price|floatformat:2 }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- PRODUCT TIMESTAMPS -->
+
+                    <div class="product-timestamps">
+
+                        <small>
+                            Created:
+                            {{ product.created_at|localtime|date:"d/m/Y H:i" }}
+                        </small>
+
+                        <small>
+                            Updated:
+                            {{ product.updated_at|localtime|date:"d/m/Y H:i" }}
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT STATUS AND ACTIONS -->
+
+                <div class="dashboard-product-controls">
+
+                    {% if product.available %}
+
+                        <span class="product-status available">
+                            Available
+                        </span>
+
+                    {% else %}
+
+                        <span class="product-status unavailable">
+                            Unavailable
+                        </span>
+
+                    {% endif %}
+
+
+                    <div class="dashboard-product-actions">
+
+                        <a
+                            href="{% url 'dashboard:product-edit' product.id %}"
+                            class="dashboard-secondary-btn"
+                        >
+                            Edit Product
+                        </a>
+
+                        {% if product.available %}
+
+                            <button
+                                type="button"
+                                class="product-action-btn deactivate"
+                                disabled
+                                title="Coming soon"
+                            >
+                                Deactivate
+                            </button>
+
+                        {% else %}
+
+                            <button
+                                type="button"
+                                class="product-action-btn activate"
+                                disabled
+                                title="Coming soon"
+                            >
+                                Activate
+                            </button>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="dashboard-empty-state">
+
+                <h3>No products found</h3>
+
+                <p>
+                    No products match your current filters.
+                </p>
+
+                <a
+                    href="{% url 'dashboard:products' %}"
+                    class="dashboard-secondary-btn"
+                >
+                    Reset Filters
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- ===================================
+         PAGINATION
+    ==================================== -->
+
+    {% if page_obj.has_other_pages %}
+
+        <div class="product-pagination">
+
+            {% if page_obj.has_previous %}
+
+                <a
+                    class="dashboard-secondary-btn"
+                    href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page=1"
+                >
+                    First
+                </a>
+
+                <a
+                    class="dashboard-secondary-btn"
+                    href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}"
+                >
+                    Previous
+                </a>
+
+            {% endif %}
+
+            <span class="product-page-number">
+
+                Page {{ page_obj.number }}
+                of {{ page_obj.paginator.num_pages }}
+
+            </span>
+
+            {% if page_obj.has_next %}
+
+                <a
+                    class="dashboard-secondary-btn"
+                    href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}"
+                >
+                    Next
+                </a>
+
+                <a
+                    class="dashboard-secondary-btn"
+                    href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.paginator.num_pages }}"
+                >
+                    Last
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

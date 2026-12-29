@@ -1,0 +1,500 @@
+
+{% extends 'dashboard/layout.html' %}
+{% load tz %}
+
+{% block title %}
+    Table Availability
+{% endblock %}
+
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+
+<section class="dashboard-heading table-page-heading">
+
+    <div>
+
+        <p class="dashboard-eyebrow">
+            RESTAURANT MANAGEMENT
+        </p>
+
+        <h1>Table Availability</h1>
+
+        <p>
+            Monitor table availability and upcoming reservations.
+        </p>
+
+    </div>
+
+    <a href="{% url 'dashboard:tables' %}"
+       class="dashboard-secondary-btn">
+
+        ← Back to Tables
+
+    </a>
+
+</section>
+
+
+<!-- DATE AND TIME FILTER -->
+
+<section class="dashboard-panel availability-filter-panel">
+
+    <div class="dashboard-panel-header">
+
+        <h2>Select Reservation Period</h2>
+
+        <p>
+            Check availability for a 90-minute reservation.
+        </p>
+
+    </div>
+
+    <form method="get" class="availability-filter-form">
+
+        <div class="dashboard-form-group">
+
+            <label for="{{ form.date.id_for_label }}">
+                Select Date
+            </label>
+
+            {{ form.date }}
+
+            {% for error in form.date.errors %}
+
+                <p class="dashboard-field-error">
+                    {{ error }}
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="dashboard-form-group">
+
+            <label for="{{ form.time.id_for_label }}">
+                Select Time
+            </label>
+
+            {{ form.time }}
+
+            {% for error in form.time.errors %}
+
+                <p class="dashboard-field-error">
+                    {{ error }}
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <button type="submit"
+                class="dashboard-primary-btn">
+
+            Check Availability
+
+        </button>
+
+
+        <a href="{% url 'dashboard:table-availability' %}"
+           class="dashboard-secondary-btn">
+
+            Reset
+
+        </a>
+
+    </form>
+
+
+    {% if form.non_field_errors %}
+
+        <div class="dashboard-form-errors">
+
+            {{ form.non_field_errors }}
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+{% if availability %}
+
+    <!-- SELECTED PERIOD -->
+
+    <div class="availability-selected-period">
+
+        <div>
+
+            <span>Selected Date</span>
+
+            <strong>
+                {{ availability.start_time|localtime|date:"l, d F Y" }}
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>Reservation Period</span>
+
+            <strong>
+
+                {{ availability.start_time|localtime|date:"H:i" }}
+
+                –
+
+                {{ availability.end_time|localtime|date:"H:i" }}
+
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>Duration</span>
+
+            <strong>90 Minutes</strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- AVAILABILITY STATISTICS -->
+
+    <div class="dashboard-stats-grid">
+
+        <article class="dashboard-stat-card availability-stat available">
+
+            <span class="stat-icon">✓</span>
+
+            <p>Available Tables</p>
+
+            <h2>
+                {{ availability.statistics.available }}
+            </h2>
+
+            <small>Free for the selected period</small>
+
+        </article>
+
+
+        <article class="dashboard-stat-card availability-stat pending">
+
+            <span class="stat-icon">◷</span>
+
+            <p>Pending Tables</p>
+
+            <h2>
+                {{ availability.statistics.pending }}
+            </h2>
+
+            <small>Awaiting confirmation</small>
+
+        </article>
+
+
+        <article class="dashboard-stat-card availability-stat reserved">
+
+            <span class="stat-icon">▣</span>
+
+            <p>Reserved Tables</p>
+
+            <h2>
+                {{ availability.statistics.reserved }}
+            </h2>
+
+            <small>Confirmed reservations</small>
+
+        </article>
+
+
+        <article class="dashboard-stat-card availability-stat inactive">
+
+            <span class="stat-icon">×</span>
+
+            <p>Inactive Tables</p>
+
+            <h2>
+                {{ availability.statistics.inactive }}
+            </h2>
+
+            <small>Unavailable for reservations</small>
+
+        </article>
+
+
+        <article class="dashboard-stat-card availability-stat available">
+
+            <span class="stat-icon">♙</span>
+
+            <p>Available Seats</p>
+
+            <h2>
+                {{ availability.statistics.available_seats }}
+            </h2>
+
+            <small>Capacity of available tables</small>
+
+        </article>
+
+    </div>
+
+
+    <!-- TABLE AVAILABILITY GRID -->
+
+    <section class="dashboard-panel">
+
+        <div class="dashboard-panel-header">
+
+            <h2>Restaurant Tables</h2>
+
+            <p>
+                {{ availability.total_tables }} registered tables
+            </p>
+
+        </div>
+
+
+        <!-- STATUS LEGEND -->
+
+        <div class="availability-legend">
+
+            <span>
+                <i class="legend-dot available"></i>
+                Available
+            </span>
+
+            <span>
+                <i class="legend-dot pending"></i>
+                Pending
+            </span>
+
+            <span>
+                <i class="legend-dot reserved"></i>
+                Reserved
+            </span>
+
+            <span>
+                <i class="legend-dot inactive"></i>
+                Inactive
+            </span>
+
+        </div>
+
+
+        <div class="restaurant-tables-grid">
+
+            {% for item in availability.tables %}
+
+                <article class="restaurant-table-card availability-card {{ item.status }}">
+
+                    <!-- TABLE HEADER -->
+
+                    <div class="restaurant-table-header">
+
+                        <h3>
+                            Table {{ item.table.table_number }}
+                        </h3>
+
+                        <span class="availability-status {{ item.status }}">
+
+                            {{ item.status|title }}
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- TABLE VISUAL -->
+
+                    <div class="availability-table-visual">
+
+                        {% with seats=''|center:item.table.capacity %}
+
+                            {% for seat in seats %}
+
+                                <span class="table-chair chair-{{ forloop.counter }}"></span>
+
+                            {% endfor %}
+
+                        {% endwith %}
+
+                        <div class="availability-table-surface">
+
+                            <strong>
+                                T{{ item.table.table_number }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TABLE CAPACITY -->
+
+                    <div class="restaurant-table-info">
+
+                        <p>Seating Capacity</p>
+
+                        <strong>
+                            {{ item.table.capacity }} Guests
+                        </strong>
+
+                    </div>
+
+
+                    <!-- RESERVATION DETAILS -->
+
+                    {% if item.reservations %}
+
+                        <details class="availability-reservations">
+
+                            <summary>
+
+                                View Reservations
+                                ({{ item.reservations|length }})
+
+                            </summary>
+
+                            {% for reservation in item.reservations %}
+
+                                <div class="availability-reservation-item">
+
+                                    <div class="availability-reservation-header">
+
+                                        <strong>
+                                            #{{ reservation.id }}
+                                        </strong>
+
+                                        <span class="dashboard-status {{ reservation.status }}">
+
+                                            {{ reservation.get_status_display }}
+
+                                        </span>
+
+                                    </div>
+
+                                    <p class="availability-customer">
+
+                                        {{ reservation.full_name }}
+
+                                    </p>
+
+                                    <p>
+
+                                        Date:
+                                        {{ reservation.start_time|localtime|date:"d/m/Y" }}
+
+                                    </p>
+
+                                    <p>
+
+                                        Time:
+
+                                        {{ reservation.start_time|localtime|date:"H:i" }}
+
+                                        –
+
+                                        {{ reservation.end_time|localtime|date:"H:i" }}
+
+                                    </p>
+
+                                    <p>
+
+                                        Guests:
+                                        {{ reservation.number_of_guests }}
+
+                                    </p>
+
+                                    <p>
+                                        Phone: {{ reservation.phone }}
+                                    </p>
+
+                                    <p>
+                                        Email: {{ reservation.email }}
+                                    </p>
+
+                                    {% if reservation.special_requests %}
+
+                                        <p class="availability-special-requests">
+
+                                            Special Requests:
+
+                                            {{ reservation.special_requests }}
+
+                                        </p>
+
+                                    {% endif %}
+
+                                </div>
+
+                            {% endfor %}
+
+                        </details>
+
+                    {% elif item.status == 'available' %}
+
+                        <p class="availability-table-note available">
+
+                            Available for this period
+
+                        </p>
+
+                    {% elif item.status == 'inactive' %}
+
+                        <p class="availability-table-note inactive">
+
+                            Table is out of service
+
+                        </p>
+
+                    {% endif %}
+
+                    <!-- DAILY RESERVATION SCHEDULE -->
+
+                    <div class="restaurant-table-actions">
+
+                        <a href="{% url 'dashboard:table-schedule' item.table.id %}?date={{ availability.start_time|localtime|date:'Y-m-d' }}"
+                           class="table-action-btn table-schedule-btn">
+
+                            View Daily Schedule
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="dashboard-empty-state">
+
+                    No restaurant tables found.
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+{% else %}
+
+    <section class="dashboard-panel">
+
+        <p>
+            Select a valid date and time to check availability.
+        </p>
+
+    </section>
+
+{% endif %}
+
+{% endblock %}

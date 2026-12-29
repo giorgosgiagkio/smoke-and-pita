@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Reservation Confirmed</title>
+</head>
+
+<body style="margin:0; padding:0; background:#171717;
+             font-family:Arial, Helvetica, sans-serif;
+             color:#ffffff;">
+
+<table role="presentation"
+       width="100%"
+       cellspacing="0"
+       cellpadding="0"
+       style="background:#171717;">
+
+    <tr>
+
+        <td align="center" style="padding:30px 15px;">
+
+            <table role="presentation"
+                   width="100%"
+                   cellspacing="0"
+                   cellpadding="0"
+                   style="max-width:600px;
+                          background:#242424;
+                          border-radius:12px;">
+
+                <!-- HEADER -->
+
+                <tr>
+
+                    <td align="center"
+                        style="padding:35px 20px;
+                               border-bottom:2px solid #D6AD55;">
+
+                        <h1 style="margin:0;
+                                   font-size:30px;
+                                   color:#ffffff;">
+
+                            SMOKE
+                            <span style="color:#D6AD55;">&amp;</span>
+                            PITA
+
+                        </h1>
+
+                        <p style="color:#D6AD55;
+                                  font-size:11px;
+                                  letter-spacing:2px;">
+
+                            AUTHENTIC GREEK STREET FOOD
+
+                        </p>
+
+                    </td>
+
+                </tr>
+
+
+                <!-- CONFIRMATION MESSAGE -->
+
+                <tr>
+
+                    <td align="center"
+                        style="padding:35px 25px;">
+
+                        <div style="font-size:45px;
+                                    color:#81C784;">
+
+                            &#10003;
+
+                        </div>
+
+                        <h2 style="color:#81C784;
+                                   font-size:26px;">
+
+                            Reservation Confirmed!
+
+                        </h2>
+
+                        <p style="color:#ffffff;
+                                  font-size:16px;">
+
+                            Hello {{ reservation.full_name }},
+
+                        </p>
+
+                        <p style="color:#BDBDBD;
+                                  line-height:1.7;">
+
+                            Great news! Your reservation
+                            at SMOKE &amp; PITA has been confirmed.
+
+                            We look forward to welcoming you!
+
+                        </p>
+
+                    </td>
+
+                </tr>
+
+
+                <!-- RESERVATION DETAILS -->
+
+                <tr>
+
+                    <td style="padding:0 25px 30px;">
+
+                        <table role="presentation"
+                               width="100%"
+                               cellspacing="0"
+                               cellpadding="14"
+                               style="background:#303030;
+                                      border-radius:10px;
+                                      font-size:14px;">
+
+                            <tr>
+                                <td style="color:#BDBDBD;">
+                                    Reservation ID
+                                </td>
+
+                                <td align="right"
+                                    style="color:#ffffff;">
+                                    #{{ reservation.id }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="color:#BDBDBD;">
+                                    Date
+                                </td>
+
+                                <td align="right"
+                                    style="color:#ffffff;">
+                                    {{ reservation_date }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="color:#BDBDBD;">
+                                    Time
+                                </td>
+
+                                <td align="right"
+                                    style="color:#ffffff;">
+                                    {{ start_time }} - {{ end_time }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="color:#BDBDBD;">
+                                    Guests
+                                </td>
+
+                                <td align="right"
+                                    style="color:#ffffff;">
+                                    {{ reservation.number_of_guests }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="color:#BDBDBD;">
+                                    Status
+                                </td>
+
+                                <td align="right"
+                                    style="color:#81C784;
+                                           font-weight:bold;">
+
+                                    Confirmed
+
+                                </td>
+                            </tr>
+
+                        </table>
+
+                    </td>
+
+                </tr>
+
+
+                <!-- DIRECTIONS -->
+
+                <tr>
+
+                    <td align="center"
+                        style="padding:0 25px 35px;">
+
+                        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=35.33410191353217,25.305064333250474"
+                           style="display:inline-block;
+                                  background:#D6AD55;
+                                  color:#171717;
+                                  padding:15px 30px;
+                                  border-radius:7px;
+                                  font-weight:bold;
+                                  text-decoration:none;">
+
+                            Get Directions
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+
+                <!-- FOOTER -->
+
+                <tr>
+
+                    <td align="center"
+                        style="padding:25px;
+                               border-top:1px solid #444444;
+                               color:#BDBDBD;
+                               font-size:13px;
+                               line-height:1.8;">
+
+                        <strong style="color:#D6AD55;">
+
+                            SMOKE &amp; PITA
+
+                        </strong>
+
+                        <p>
+                            Kato Gouves, Heraklion, Crete
+                            <br>
+                            Open daily: 12:00 - 00:00
+                        </p>
+
+                        <p style="font-size:11px;">
+
+                            Thank you for choosing us.
+
+                        </p>
+
+                    </td>
+
+                </tr>
+
+            </table>
+
+        </td>
+
+    </tr>
+
+</table>
+
+</body>
+
+</html>

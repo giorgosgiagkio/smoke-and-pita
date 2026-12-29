@@ -1,0 +1,66 @@
+
+{% extends 'orders/emails/base_email.html' %}
+
+{% block content %}
+
+<div style="text-align:center; margin-bottom:30px;">
+
+    <h2 style="color:#D6AD55; font-size:26px; letter-spacing:2px;">
+
+        ORDER COMPLETED
+
+    </h2>
+
+    <span style="display:inline-block; background-color:#16A34A; color:#ffffff; padding:7px 18px; border-radius:20px; font-size:12px; font-weight:bold;">
+
+        COMPLETED
+
+    </span>
+
+</div>
+
+<p>
+
+    Hello <strong>{{ order.customer_name }}</strong>,
+
+</p>
+
+<p>
+
+    Your order has been successfully completed.
+
+</p>
+
+<p>
+
+    We hope you enjoyed your meal as much as we enjoyed preparing it for you!
+
+</p>
+
+{% include 'orders/emails/order_summary.html' %}
+
+<div style="background-color:#303030; padding:25px; border-radius:8px; text-align:center; margin:25px 0;">
+
+    <h3 style="color:#D6AD55; margin-top:0;">
+
+        THANK YOU!
+
+    </h3>
+
+    <p style="color:#BDBDBD;">
+
+        Your support means a lot to our team.
+
+        We look forward to serving you again.
+
+    </p>
+
+</div>
+
+<p style="color:#D6AD55; font-weight:bold;">
+
+    Until next time, stay hungry!
+
+</p>
+
+{% endblock %}

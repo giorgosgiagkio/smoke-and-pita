@@ -1,0 +1,194 @@
+
+{% extends 'layout.html' %}
+{% load i18n %}
+
+{% block title %}
+    {% trans "My Reservations" %} | SMOKE &amp; PITA
+{% endblock %}
+
+{% block content %}
+
+<section class="my-reservations-section">
+
+    <div class="reservation-header">
+
+        <p class="reservation-subtitle">
+            {% trans "YOUR ACCOUNT" %}
+        </p>
+
+        <h1>{% trans "MY RESERVATIONS" %}</h1>
+
+        <p>
+            {% trans "View and manage your reservations." %}
+        </p>
+
+    </div>
+    {% if messages %}
+
+    <div class="reservation-messages">
+
+        {% for message in messages %}
+
+            <div class="reservation-message {{ message.tags }}">
+
+                {{ message }}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    <!-- UPCOMING RESERVATIONS -->
+
+    <h2 class="reservation-group-title">
+        {% trans "Upcoming Reservations" %}
+    </h2>
+
+    <div class="my-reservations-grid">
+
+        {% for reservation in upcoming_reservations %}
+
+            <article class="my-reservation-card">
+
+                <div class="my-reservation-card-header">
+
+                    <h3>Reservation #{{ reservation.id }}</h3>
+
+                    <span class="reservation-status {{ reservation.status }}">
+                        {{ reservation.get_status_display }}
+                    </span>
+
+                </div>
+
+                <div class="my-reservation-details">
+
+                    <p>
+                        <strong>{% trans "Date" %}:</strong>
+                        {{ reservation.start_time|date:"d/m/Y" }}
+                    </p>
+
+                    <p>
+                        <strong>{% trans "Time" %}:</strong>
+                        {{ reservation.start_time|time:"H:i" }}
+                        -
+                        {{ reservation.end_time|time:"H:i" }}
+                    </p>
+
+                    <p>
+                        <strong>{% trans "Guests" %}:</strong>
+                        {{ reservation.number_of_guests }}
+                    </p>
+
+                    {% if reservation.special_requests %}
+
+                        <p>
+                            <strong>{% trans "Special Requests" %}:</strong>
+                            {{ reservation.special_requests }}
+                        </p>
+
+                    {% endif %}
+
+                </div>
+                <form
+                    method="post"
+                    action="{% url 'reservation-cancel' reservation.id %}"
+                    class="reservation-cancel-form"
+                    onsubmit="return confirm('Are you sure you want to cancel this reservation?');"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="reservation-cancel-btn"
+                    >
+                        {% trans "CANCEL RESERVATION" %}
+                    </button>
+
+                </form>
+            </article>
+
+        {% empty %}
+
+            <div class="reservation-empty-state">
+
+                <p>
+                    {% trans "You have no upcoming reservations." %}
+                </p>
+
+                <a href="{% url 'reservation-page' %}">
+                    {% trans "BOOK A TABLE" %}
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- RESERVATION HISTORY -->
+
+    <h2 class="reservation-group-title">
+        {% trans "Reservation History" %}
+    </h2>
+
+    <div class="my-reservations-grid">
+
+        {% for reservation in reservation_history %}
+
+            <article class="my-reservation-card">
+
+                <div class="my-reservation-card-header">
+
+                    <h3>Reservation #{{ reservation.id }}</h3>
+
+                    <span class="reservation-status {{ reservation.status }}">
+                        {{ reservation.get_status_display }}
+                    </span>
+
+                </div>
+
+                <div class="my-reservation-details">
+
+                    <p>
+                        <strong>{% trans "Date" %}:</strong>
+                        {{ reservation.start_time|date:"d/m/Y" }}
+                    </p>
+
+                    <p>
+                        <strong>{% trans "Time" %}:</strong>
+                        {{ reservation.start_time|time:"H:i" }}
+                        -
+                        {{ reservation.end_time|time:"H:i" }}
+                    </p>
+
+                    <p>
+                        <strong>{% trans "Guests" %}:</strong>
+                        {{ reservation.number_of_guests }}
+                    </p>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="reservation-empty-state">
+
+                <p>
+                    {% trans "You have no previous reservations." %}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

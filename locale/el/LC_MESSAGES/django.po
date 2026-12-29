@@ -1,0 +1,821 @@
+#
+msgid ""
+msgstr ""
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:18+0200\n"
+"Language: el\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\dashboard\forms.py:155
+msgid "Language of the original text"
+msgstr "Γλώσσα αρχικού κειμένου"
+
+#: .\dashboard\forms.py:157
+msgid "English"
+msgstr "Αγγλικά"
+
+#: .\dashboard\forms.py:158
+#| msgid "Greek Fries"
+msgid "Greek"
+msgstr "Ελληνικά"
+
+#: .\dashboard\forms.py:167
+msgid "Product name in the other language"
+msgstr "Όνομα προϊόντος στην άλλη γλώσσα"
+
+#: .\dashboard\forms.py:174 .\dashboard\forms.py:186
+msgid "Leave empty for automatic translation"
+msgstr "Αφήστε κενό για αυτόματη μετάφραση"
+
+#: .\dashboard\forms.py:180
+msgid "Description in the other language"
+msgstr "Περιγραφή στην άλλη γλώσσα"
+
+#: .\dashboard\forms.py:205 .\templates\dashboard\product_form.html:120
+msgid "Product Name"
+msgstr "Όνομα προϊόντος"
+
+#: .\dashboard\forms.py:206 .\templates\dashboard\product_form.html:141
+msgid "Category"
+msgstr "Κατηγορία"
+
+#: .\dashboard\forms.py:207 .\templates\dashboard\product_form.html:162
+#| msgid "Reservations"
+msgid "Description"
+msgstr "Περιγραφή"
+
+#: .\dashboard\forms.py:208 .\templates\dashboard\product_form.html:237
+msgid "Regular Price (€)"
+msgstr "Κανονική τιμή (€)"
+
+#: .\dashboard\forms.py:209 .\templates\dashboard\product_form.html:258
+msgid "Product Image"
+msgstr "Φωτογραφία προϊόντος"
+
+#: .\dashboard\forms.py:210 .\templates\dashboard\product_form.html:305
+msgid "Available for ordering"
+msgstr "Διαθέσιμο για παραγγελίες"
+
+#: .\dashboard\forms.py:218
+msgid "Enter product name"
+msgstr "Εισαγάγετε το όνομα προϊόντος"
+
+#: .\dashboard\forms.py:232
+msgid "Enter product description"
+msgstr "Εισαγάγετε την περιγραφή του προϊόντος"
+
+#: .\dashboard\forms.py:262
+msgid "JPG, PNG or WEBP. Maximum size: 5 MB."
+msgstr "JPG, PNG ή WEBP. Μέγιστο μέγεθος: 5 MB."
+
+#: .\dashboard\forms.py:264
+msgid "Unavailable products will not appear in the customer menu."
+msgstr "Τα μη διαθέσιμα προϊόντα δεν θα εμφανίζονται στο μενού των πελατών."
+
+#: .\dashboard\forms.py:329
+msgid "Product name is required."
+msgstr "Το όνομα προϊόντος είναι υποχρεωτικό."
+
+#: .\dashboard\forms.py:345
+msgid "Product description is required."
+msgstr "Η περιγραφή προϊόντος είναι υποχρεωτική."
+
+#: .\dashboard\forms.py:368
+msgid ""
+"This product has an invalid active offer. Please correct or disable the "
+"offer first."
+msgstr ""
+"Το προϊόν έχει μη έγκυρη ενεργή προσφορά. Διορθώστε ή απενεργοποιήστε πρώτα "
+"την προσφορά."
+
+#: .\dashboard\forms.py:375
+msgid "The regular price must be higher than the active offer price."
+msgstr ""
+"Η κανονική τιμή πρέπει να είναι υψηλότερη από την τιμή της ενεργής "
+"προσφοράς."
+
+#: .\dashboard\forms.py:400
+msgid "The image must not exceed 5 MB."
+msgstr "Η εικόνα δεν πρέπει να υπερβαίνει τα 5 MB."
+
+#: .\dashboard\forms.py:412
+msgid "Only JPG, PNG and WEBP images are allowed."
+msgstr "Επιτρέπονται μόνο εικόνες JPG, PNG και WEBP."
+
+#: .\dashboard\forms.py:433
+msgid "Please correct or disable the existing offer first."
+msgstr "Διορθώστε ή απενεργοποιήστε πρώτα την υπάρχουσα προσφορά."
+
+#: .\dashboard\views.py:863
+msgid "Save Changes"
+msgstr "Αποθήκευση αλλαγών"
+
+#: .\dashboard\views.py:1452
+#, python-format
+msgid "Product #%(id)s (%(name)s) has been created successfully."
+msgstr "Το προϊόν #%(id)s (%(name)s) δημιουργήθηκε επιτυχώς."
+
+#: .\dashboard\views.py:1459 .\dashboard\views.py:1516 .\products\admin.py:198
+msgid "Some translations could not be generated. The original text was saved."
+msgstr ""
+"Δεν ήταν δυνατή η δημιουργία ορισμένων μεταφράσεων. Το αρχικό κείμενο "
+"αποθηκεύτηκε."
+
+#: .\dashboard\views.py:1467
+#| msgid "All Products"
+msgid "Add New Product"
+msgstr "Προσθήκη νέου προϊόντος"
+
+#: .\dashboard\views.py:1468
+msgid "Create a new product for your restaurant menu."
+msgstr "Δημιουργήστε ένα νέο προϊόν για το μενού του εστιατορίου σας."
+
+#: .\dashboard\views.py:1469
+#| msgid "All Products"
+msgid "Create Product"
+msgstr "Δημιουργία προϊόντος"
+
+#: .\dashboard\views.py:1509
+#, python-format
+msgid "Product #%(id)s (%(name)s) has been updated successfully."
+msgstr "Το προϊόν #%(id)s (%(name)s) ενημερώθηκε επιτυχώς."
+
+#: .\dashboard\views.py:1529
+#| msgid "All Products"
+msgid "Edit Product"
+msgstr "Επεξεργασία προϊόντος"
+
+#: .\dashboard\views.py:1530
+msgid "Update your restaurant product details."
+msgstr "Ενημερώστε τα στοιχεία του προϊόντος του εστιατορίου σας."
+
+#: .\products\admin.py:18
+#| msgid "Product Name"
+msgid "Product Name (English)"
+msgstr "Όνομα προϊόντος (Αγγλικά)"
+
+#: .\products\admin.py:24
+#| msgid "Product Name"
+msgid "Product Name (Greek)"
+msgstr "Όνομα προϊόντος (Ελληνικά)"
+
+#: .\products\admin.py:30
+#| msgid "Reservations"
+msgid "Description (English)"
+msgstr "Περιγραφή (Αγγλικά)"
+
+#: .\products\admin.py:36
+#| msgid "Reservations"
+msgid "Description (Greek)"
+msgstr "Περιγραφή (Ελληνικά)"
+
+#: .\products\admin.py:82
+msgid "Enter the text in at least one language."
+msgstr "Εισαγάγετε το κείμενο σε τουλάχιστον μία γλώσσα."
+
+#: .\templates\cart.html:5
+msgid "Shopping Cart"
+msgstr "Καλάθι αγορών"
+
+#: .\templates\cart.html:12
+msgid "Your Shopping Cart"
+msgstr "Το καλάθι αγορών σας"
+
+#: .\templates\cart.html:14
+msgid "Continue Shopping"
+msgstr "Συνέχεια αγορών"
+
+#: .\templates\cart.html:107
+msgid "Order Summary"
+msgstr "Σύνοψη παραγγελίας"
+
+#: .\templates\cart.html:110
+msgid "Subtotal"
+msgstr "Υποσύνολο"
+
+#: .\templates\cart.html:117
+msgid "Total"
+msgstr "Σύνολο"
+
+#: .\templates\cart.html:122 .\templates\checkout.html:10
+msgid "Checkout"
+msgstr "Ολοκλήρωση παραγγελίας"
+
+#: .\templates\cart.html:126
+msgid "Checkout coming soon"
+msgstr "Η ολοκλήρωση παραγγελιών θα είναι σύντομα διαθέσιμη."
+
+#: .\templates\cart.html:136
+msgid "Your cart is empty."
+msgstr "Το καλάθι σας είναι άδειο."
+
+#: .\templates\cart.html:138
+msgid "Browse our menu"
+msgstr "Δείτε το μενού μας"
+
+#: .\templates\checkout.html:16
+msgid "Contact Details"
+msgstr "Στοιχεία επικοινωνίας"
+
+#: .\templates\checkout.html:29
+msgid "Name"
+msgstr "Όνομα"
+
+#: .\templates\checkout.html:47
+msgid "Phone"
+msgstr "Τηλέφωνο"
+
+#: .\templates\checkout.html:67 .\templates\contact\contact.html:143
+#: .\templates\reservations\reservation.html:207
+msgid "Email Address"
+msgstr "Διεύθυνση email"
+
+#: .\templates\checkout.html:80
+msgid "Order confirmation and status updates will be sent to this email."
+msgstr ""
+"Η επιβεβαίωση της παραγγελίας και οι ενημερώσεις για την πορεία της θα "
+"αποσταλούν σε αυτή τη διεύθυνση email."
+
+#: .\templates\checkout.html:90
+msgid "Address"
+msgstr "Διεύθυνση"
+
+#: .\templates\checkout.html:105
+msgid "Delivery Time"
+msgstr "Ώρα παράδοσης"
+
+#: .\templates\checkout.html:116
+msgid "As soon as possible"
+msgstr "Το συντομότερο δυνατό"
+
+#: .\templates\checkout.html:124
+msgid "Payment"
+msgstr "Πληρωμή"
+
+#: .\templates\checkout.html:135
+msgid "Cash to the courier"
+msgstr "Μετρητά κατά την παράδοση"
+
+#: .\templates\checkout.html:146
+msgid "ORDER NOW"
+msgstr "ΠΑΡΑΓΓΕΙΛΤΕ ΤΩΡΑ"
+
+#: .\templates\contact\contact.html:7 .\templates\layout.html:86
+msgid "Contact"
+msgstr "Επικοινωνία"
+
+#: .\templates\contact\contact.html:19
+msgid "WE'D LOVE TO HEAR FROM YOU"
+msgstr "ΘΑ ΧΑΡΟΥΜΕ ΝΑ ΑΚΟΥΣΟΥΜΕ ΑΠΟ ΕΣΑΣ"
+
+#: .\templates\contact\contact.html:22
+msgid "GET IN TOUCH"
+msgstr "ΕΠΙΚΟΙΝΩΝΗΣΤΕ ΜΑΖΙ ΜΑΣ"
+
+#: .\templates\contact\contact.html:25
+msgid "Have a question? We're here to help."
+msgstr "Έχετε κάποια ερώτηση; Είμαστε εδώ για να σας βοηθήσουμε."
+
+#: .\templates\contact\contact.html:36
+msgid "Contact Information"
+msgstr "Στοιχεία επικοινωνίας"
+
+#: .\templates\contact\contact.html:43
+msgid "Call Us"
+msgstr "Καλέστε μας"
+
+#: .\templates\contact\contact.html:57
+msgid "Email Us"
+msgstr "Στείλτε μας email"
+
+#: .\templates\contact\contact.html:71
+#: .\templates\reservations\reservation.html:49
+msgid "Opening Hours"
+msgstr "Ώρες λειτουργίας"
+
+#: .\templates\contact\contact.html:73
+#: .\templates\reservations\reservation.html:50
+msgid "Monday - Sunday"
+msgstr "Δευτέρα - Κυριακή"
+
+#: .\templates\contact\contact.html:88
+msgid "Visit Us"
+msgstr "Επισκεφθείτε μας"
+
+#: .\templates\contact\contact.html:101 .\templates\home.html:220
+msgid "GET DIRECTIONS"
+msgstr "ΟΔΗΓΙΕΣ ΠΡΟΣΒΑΣΗΣ"
+
+#: .\templates\contact\contact.html:116
+msgid "Send Us a Message"
+msgstr "Στείλτε μας μήνυμα"
+
+#: .\templates\contact\contact.html:128
+#: .\templates\reservations\reservation.html:187
+msgid "Full Name"
+msgstr "Ονοματεπώνυμο"
+
+#: .\templates\contact\contact.html:135
+#: .\templates\reservations\reservation.html:195
+msgid "Your full name"
+msgstr "Το ονοματεπώνυμό σας"
+
+#: .\templates\contact\contact.html:150
+#: .\templates\reservations\reservation.html:215
+msgid "Your email address"
+msgstr "Η διεύθυνση email σας"
+
+#: .\templates\contact\contact.html:158
+msgid "Subject"
+msgstr "Θέμα"
+
+#: .\templates\contact\contact.html:165
+msgid "How can we help?"
+msgstr "Πώς μπορούμε να σας εξυπηρετήσουμε;"
+
+#: .\templates\contact\contact.html:173
+msgid "Message"
+msgstr "Μήνυμα"
+
+#: .\templates\contact\contact.html:181
+msgid "Write your message..."
+msgstr "Γράψτε το μήνυμά σας..."
+
+#: .\templates\contact\contact.html:187
+msgid "Your information will be used to respond to your inquiry."
+msgstr "Τα στοιχεία σας θα χρησιμοποιηθούν για να απαντήσουμε στο αίτημά σας."
+
+#: .\templates\contact\contact.html:190 .\templates\layout.html:210
+#: .\templates\reservations\reservation.html:265
+msgid "Privacy Policy"
+msgstr "Πολιτική απορρήτου"
+
+#: .\templates\contact\contact.html:198
+msgid "SEND MESSAGE"
+msgstr "ΑΠΟΣΤΟΛΗ ΜΗΝΥΜΑΤΟΣ"
+
+#: .\templates\dashboard\product_form.html:21
+msgid "PRODUCT MANAGEMENT"
+msgstr "ΔΙΑΧΕΙΡΙΣΗ ΠΡΟΪΟΝΤΩΝ"
+
+#: .\templates\dashboard\product_form.html:33
+#| msgid "All Products"
+msgid "Back to Products"
+msgstr "Επιστροφή στα προϊόντα"
+
+#: .\templates\dashboard\product_form.html:50
+#| msgid "Contact Information"
+msgid "Product Information"
+msgstr "Στοιχεία προϊόντος"
+
+#: .\templates\dashboard\product_form.html:52
+#| msgid "Update your restaurant product details."
+msgid "Manage your restaurant product details."
+msgstr "Διαχειριστείτε τα στοιχεία των προϊόντων του εστιατορίου σας."
+
+#: .\templates\dashboard\product_form.html:93
+msgid ""
+"The primary fields use the current site language. The other language can be "
+"edited below."
+msgstr ""
+"Τα κύρια πεδία χρησιμοποιούν την επιλεγμένη γλώσσα του ιστοτόπου. Μπορείτε "
+"να επεξεργαστείτε την άλλη γλώσσα παρακάτω."
+
+#: .\templates\dashboard\product_form.html:99
+msgid "Choose the language you will use for the product name and description."
+msgstr ""
+"Επιλέξτε τη γλώσσα στην οποία θα γράψετε το όνομα και την περιγραφή του "
+"προϊόντος."
+
+#: .\templates\dashboard\product_form.html:218
+msgid ""
+"Leave these fields empty for automatic translation. If the original text "
+"changes, an unchanged translation is regenerated. Review ingredient "
+"translations before publishing."
+msgstr ""
+"Αφήστε τα πεδία κενά για αυτόματη μετάφραση. Αν αλλάξει το αρχικό κείμενο, η"
+" μετάφραση που δεν τροποποιήθηκε δημιουργείται εκ νέου. Ελέγξτε τις "
+"μεταφράσεις των συστατικών πριν από τη δημοσίευση."
+
+#: .\templates\dashboard\product_form.html:269
+#| msgid "Enter product name"
+msgid "Current product image"
+msgstr "Τρέχουσα φωτογραφία προϊόντος"
+
+#: .\templates\dashboard\product_form.html:338
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+#: .\templates\home.html:54
+msgid "EXPLORE MENU"
+msgstr "ΔΕΙΤΕ ΤΟ ΜΕΝΟΥ"
+
+#: .\templates\home.html:84
+msgid "DON'T MISS OUT"
+msgstr "ΜΗΝ ΤΟ ΧΑΣΕΤΕ"
+
+#: .\templates\home.html:86
+msgid "TODAY'S OFFERS"
+msgstr "ΠΡΟΣΦΟΡΕΣ ΗΜΕΡΑΣ"
+
+#: .\templates\home.html:180
+msgid "COME VISIT US"
+msgstr "ΕΛΑΤΕ ΝΑ ΜΑΣ ΓΝΩΡΙΣΕΤΕ"
+
+#: .\templates\home.html:182
+msgid "FIND US"
+msgstr "ΒΡΕΙΤΕ ΜΑΣ"
+
+#: .\templates\home.html:185
+msgid "Good food is just around the corner."
+msgstr "Το καλό φαγητό είναι δίπλα σας."
+
+#: .\templates\layout.html:55 .\templates\reservations\reservation.html:7
+msgid "Reservations"
+msgstr "Κρατήσεις"
+
+#: .\templates\layout.html:63 .\templates\reservations\my_reservations.html:6
+msgid "My Reservations"
+msgstr "Οι κρατήσεις μου"
+
+#: .\templates\layout.html:72
+msgid "Home"
+msgstr "Αρχική"
+
+#: .\templates\layout.html:79 .\templates\menu.html:7
+msgid "Menu"
+msgstr "Μενού"
+
+#: .\templates\layout.html:98
+msgid "Cart"
+msgstr "Καλάθι"
+
+#: .\templates\layout.html:110
+msgid "Hello"
+msgstr "Γεια σας"
+
+#: .\templates\layout.html:120
+msgid "Logout"
+msgstr "Αποσύνδεση"
+
+#: .\templates\layout.html:128
+msgid "Login"
+msgstr "Σύνδεση"
+
+#: .\templates\layout.html:132
+msgid "Register"
+msgstr "Εγγραφή"
+
+#: .\templates\layout.html:201
+msgid "Authentic Greek Street Food"
+msgstr "Αυθεντικό ελληνικό street food"
+
+#: .\templates\layout.html:214
+msgid "Terms & Conditions"
+msgstr "Όροι και προϋποθέσεις"
+
+#: .\templates\layout.html:218
+msgid "Cookie Policy"
+msgstr "Πολιτική cookies"
+
+#: .\templates\layout.html:230
+msgid "All rights reserved."
+msgstr "Με την επιφύλαξη παντός δικαιώματος."
+
+#: .\templates\legal\privacy_policy.html:83
+msgid "Contact Form"
+msgstr "Φόρμα επικοινωνίας"
+
+#: .\templates\legal\privacy_policy.html:86
+msgid ""
+"\n"
+"            When you submit a message through our contact form,\n"
+"            we collect your full name, email address, subject,\n"
+"            and message.\n"
+"            "
+msgstr ""
+"\n"
+"            Όταν υποβάλλετε μήνυμα μέσω της φόρμας επικοινωνίας μας, συλλέγουμε το ονοματεπώνυμό σας, τη διεύθυνση email σας, το θέμα και το μήνυμά σας.\n"
+"            "
+
+#: .\templates\legal\privacy_policy.html:94
+msgid ""
+"\n"
+"            This information is stored in our database and used\n"
+"            to respond to your inquiries. Contact messages are\n"
+"            also forwarded to our designated email address\n"
+"            through Google's email services.\n"
+"            "
+msgstr ""
+"\n"
+"            Τα στοιχεία αυτά αποθηκεύονται στη βάση δεδομένων μας και χρησιμοποιούνται για να απαντάμε στα αιτήματά σας. Τα μηνύματα που λαμβάνουμε μέσω της φόρμας επικοινωνίας προωθούνται επίσης στην καθορισμένη διεύθυνση email μας μέσω των υπηρεσιών ηλεκτρονικού ταχυδρομείου της Google.\n"
+"            "
+
+#: .\templates\legal\privacy_policy.html:102
+msgid "Spam Prevention"
+msgstr "Πρόληψη ανεπιθύμητων μηνυμάτων"
+
+#: .\templates\legal\privacy_policy.html:105
+msgid ""
+"\n"
+"            To prevent spam and misuse of our contact form,\n"
+"            we limit the number of requests that visitors\n"
+"            can submit within a specific period.\n"
+"            This may involve the temporary processing of\n"
+"            IP addresses or user account identifiers.\n"
+"            "
+msgstr ""
+"\n"
+"            Για την αποτροπή ανεπιθύμητων μηνυμάτων και κατάχρησης της φόρμας επικοινωνίας μας, περιορίζουμε τον αριθμό των αιτημάτων που μπορούν να υποβάλουν οι επισκέπτες μέσα σε συγκεκριμένο χρονικό διάστημα. Αυτό ενδέχεται να περιλαμβάνει την προσωρινή επεξεργασία διευθύνσεων IP ή αναγνωριστικών λογαριασμών χρηστών.\n"
+"            "
+
+#: .\templates\menu.html:14
+msgid "Our Menu"
+msgstr "Το μενού μας"
+
+#: .\templates\menu.html:21
+msgid "Loading products..."
+msgstr "Φόρτωση προϊόντων..."
+
+#: .\templates\menu.html:22
+msgid "Could not load products. Please try again."
+msgstr "Δεν ήταν δυνατή η φόρτωση των προϊόντων. Δοκιμάστε ξανά."
+
+#: .\templates\menu.html:23
+msgid "No products available yet."
+msgstr "Δεν υπάρχουν ακόμη διαθέσιμα προϊόντα."
+
+#: .\templates\menu.html:24
+msgid "Qty:"
+msgstr "Ποσότητα:"
+
+#: .\templates\menu.html:25
+msgid "Add to Cart"
+msgstr "Προσθήκη στο καλάθι"
+
+#: .\templates\menu.html:26
+msgid "OFFER"
+msgstr "ΠΡΟΣΦΟΡΑ"
+
+#: .\templates\menu.html:27
+msgid "Product added to cart!"
+msgstr "Το προϊόν προστέθηκε στο καλάθι!"
+
+#: .\templates\menu.html:42
+msgid "All Products"
+msgstr "Όλα τα προϊόντα"
+
+#: .\templates\menu.html:48
+msgid "Starters"
+msgstr "Ορεκτικά"
+
+#: .\templates\menu.html:54
+msgid "Salads"
+msgstr "Σαλάτες"
+
+#: .\templates\menu.html:60
+msgid "Pitas"
+msgstr "Τυλιχτά"
+
+#: .\templates\menu.html:66
+msgid "Skewers"
+msgstr "Καλαμάκια"
+
+#: .\templates\menu.html:72
+msgid "Platters"
+msgstr "Μερίδες"
+
+#: .\templates\menu.html:78
+msgid "Drinks"
+msgstr "Ποτά"
+
+#: .\templates\menu.html:93
+msgid "Search products..."
+msgstr "Αναζήτηση προϊόντων..."
+
+#: .\templates\order_success.html:12
+msgid "Thank You for Your Order!"
+msgstr "Σας ευχαριστούμε για την παραγγελία σας!"
+
+#: .\templates\order_success.html:14
+msgid "Your order has been successfully placed."
+msgstr "Η παραγγελία σας καταχωρίστηκε επιτυχώς."
+
+#: .\templates\order_success.html:17
+msgid "Order Details"
+msgstr "Στοιχεία παραγγελίας"
+
+#: .\templates\order_success.html:20
+msgid "Order Number:"
+msgstr "Αριθμός παραγγελίας:"
+
+#: .\templates\order_success.html:25
+msgid "Customer:"
+msgstr "Πελάτης:"
+
+#: .\templates\order_success.html:30
+msgid "Delivery Address:"
+msgstr "Διεύθυνση παράδοσης:"
+
+#: .\templates\order_success.html:35
+msgid "Phone:"
+msgstr "Τηλέφωνο:"
+
+#: .\templates\order_success.html:40
+msgid "Total:"
+msgstr "Σύνολο:"
+
+#: .\templates\order_success.html:46
+msgid "Back to Menu"
+msgstr "Επιστροφή στο μενού"
+
+#: .\templates\reservations\my_reservations.html:16
+msgid "YOUR ACCOUNT"
+msgstr "Ο ΛΟΓΑΡΙΑΣΜΟΣ ΣΑΣ"
+
+#: .\templates\reservations\my_reservations.html:19
+msgid "MY RESERVATIONS"
+msgstr "ΟΙ ΚΡΑΤΗΣΕΙΣ ΜΟΥ"
+
+#: .\templates\reservations\my_reservations.html:22
+msgid "View and manage your reservations."
+msgstr "Δείτε και διαχειριστείτε τις κρατήσεις σας."
+
+#: .\templates\reservations\my_reservations.html:47
+msgid "Upcoming Reservations"
+msgstr "Προσεχείς κρατήσεις"
+
+#: .\templates\reservations\my_reservations.html:69
+#: .\templates\reservations\my_reservations.html:158
+msgid "Date"
+msgstr "Ημερομηνία"
+
+#: .\templates\reservations\my_reservations.html:74
+#: .\templates\reservations\my_reservations.html:163
+msgid "Time"
+msgstr "Ώρα"
+
+#: .\templates\reservations\my_reservations.html:81
+#: .\templates\reservations\my_reservations.html:170
+msgid "Guests"
+msgstr "Άτομα"
+
+#: .\templates\reservations\my_reservations.html:88
+msgid "Special Requests"
+msgstr "Ειδικά αιτήματα"
+
+#: .\templates\reservations\my_reservations.html:108
+msgid "CANCEL RESERVATION"
+msgstr "ΑΚΥΡΩΣΗ ΚΡΑΤΗΣΗΣ"
+
+#: .\templates\reservations\my_reservations.html:119
+msgid "You have no upcoming reservations."
+msgstr "Δεν έχετε προσεχείς κρατήσεις."
+
+#: .\templates\reservations\my_reservations.html:123
+#: .\templates\reservations\reservation.html:21
+msgid "BOOK A TABLE"
+msgstr "ΚΡΑΤΗΣΤΕ ΤΡΑΠΕΖΙ"
+
+#: .\templates\reservations\my_reservations.html:136
+msgid "Reservation History"
+msgstr "Ιστορικό κρατήσεων"
+
+#: .\templates\reservations\my_reservations.html:183
+msgid "You have no previous reservations."
+msgstr "Δεν έχετε προηγούμενες κρατήσεις."
+
+#: .\templates\reservations\reservation.html:18
+msgid "GOOD FOOD. GREAT COMPANY."
+msgstr "ΚΑΛΟ ΦΑΓΗΤΟ. ΥΠΕΡΟΧΗ ΠΑΡΕΑ."
+
+#: .\templates\reservations\reservation.html:24
+msgid "Reserve your table and enjoy authentic Greek flavours."
+msgstr "Κρατήστε το τραπέζι σας και απολαύστε αυθεντικές ελληνικές γεύσεις."
+
+#: .\templates\reservations\reservation.html:42
+msgid "Your Table Awaits"
+msgstr "Το τραπέζι σας περιμένει"
+
+#: .\templates\reservations\reservation.html:62
+msgid "Group Size"
+msgstr "Αριθμός ατόμων"
+
+#: .\templates\reservations\reservation.html:63
+msgid "1 - 6 guests"
+msgstr "1 - 6 άτομα"
+
+#: .\templates\reservations\reservation.html:74
+msgid "Reservation Duration"
+msgstr "Διάρκεια κράτησης"
+
+#: .\templates\reservations\reservation.html:75
+msgid "90 minutes"
+msgstr "90 λεπτά"
+
+#: .\templates\reservations\reservation.html:84
+msgid "For groups larger than 6 guests, please contact us directly."
+msgstr "Για παρέες άνω των 6 ατόμων, επικοινωνήστε απευθείας μαζί μας."
+
+#: .\templates\reservations\reservation.html:88
+msgid "CONTACT US"
+msgstr "ΕΠΙΚΟΙΝΩΝΗΣΤΕ ΜΑΖΙ ΜΑΣ"
+
+#: .\templates\reservations\reservation.html:100
+msgid "Make a Reservation"
+msgstr "Κάντε κράτηση"
+
+#: .\templates\reservations\reservation.html:117
+msgid "Reservation Date"
+msgstr "Ημερομηνία κράτησης"
+
+#: .\templates\reservations\reservation.html:135
+msgid "Number of Guests"
+msgstr "Αριθμός ατόμων"
+
+#: .\templates\reservations\reservation.html:161
+msgid "Available Times"
+msgstr "Διαθέσιμες ώρες"
+
+#: .\templates\reservations\reservation.html:167
+msgid "Select a date and number of guests."
+msgstr "Επιλέξτε ημερομηνία και αριθμό ατόμων."
+
+#: .\templates\reservations\reservation.html:227
+msgid "Phone Number"
+msgstr "Αριθμός τηλεφώνου"
+
+#: .\templates\reservations\reservation.html:235
+msgid "Your phone number"
+msgstr "Ο αριθμός τηλεφώνου σας"
+
+#: .\templates\reservations\reservation.html:246
+msgid "Special Requests (Optional)"
+msgstr "Ειδικά αιτήματα (προαιρετικά)"
+
+#: .\templates\reservations\reservation.html:254
+msgid "Any special requests?"
+msgstr "Έχετε κάποιο ειδικό αίτημα;"
+
+#: .\templates\reservations\reservation.html:262
+msgid "Your information will be used to manage your reservation."
+msgstr ""
+"Τα στοιχεία σας θα χρησιμοποιηθούν για τη διαχείριση της κράτησής σας."
+
+#: .\templates\reservations\reservation.html:277
+msgid "BOOK NOW"
+msgstr "ΚΑΝΤΕ ΚΡΑΤΗΣΗ"
+
+#~ msgid "FRESH FROM THE GRILL"
+#~ msgstr "ΦΡΕΣΚΑ ΑΠΟ ΤΗ ΣΧΑΡΑ"
+
+#~ msgid "Special prices, unforgettable taste."
+#~ msgstr "Μοναδικές τιμές, αξέχαστη γεύση."
+
+#~ msgid "Our Story"
+#~ msgstr "Η Ιστορία μας"
+
+#~ msgid "Pork Kalamaki"
+#~ msgstr "Χοιρινό Καλαμάκι"
+
+#~ msgid "Chicken Kalamaki"
+#~ msgstr "Καλαμάκι Κοτόπουλο"
+
+#~ msgid "Beef Patty"
+#~ msgstr "Μοσχαρίσιο μπιφτέκι"
+
+#~ msgid "Tzatziki"
+#~ msgstr "Τζατζίκι"
+
+#~ msgid "Traditional Greek yogurt dip with cucumber, garlic and olive oil."
+#~ msgstr ""
+#~ "Παραδοσιακό ελληνικό ντιπ γιαουρτιού με αγγούρι, σκόρδο και ελαιόλαδο."
+
+#~ msgid "Fried Zucchini"
+#~ msgstr "Τηγανητά Κολοκυθάκια"
+
+#~ msgid "Crispy fried zucchini served with homemade garlic sauce."
+#~ msgstr "Τραγανά τηγανητά κολοκυθάκια με σπιτική σάλτσα σκόρδου."
+
+#~ msgid "Crispy golden fries with feta cheese, oregano and paprika."
+#~ msgstr "Τραγανές χρυσαφένιες πατάτες με φέτα, ρίγανη και πάπρικα."
+
+#~ msgid "Pita Bread"
+#~ msgstr "Πίτα"
+
+#~ msgid "Freshly grilled Greek pita bread with olive oil and oregano."
+#~ msgstr "Φρεσκοψημένη ελληνική πίτα με ελαιόλαδο και ρίγανη."
+
+#~ msgid "Fresh cutted pork kalamaki with pita bread and homemade yogurt sauce"
+#~ msgstr ""
+#~ "Φρεσκοκομμενο χοιρινο καλαμακι συνοδευόμενο απο πιτάκι και σπιτική σος "
+#~ "γιαουρτιόυ"
+
+#~ msgid "Fresh cutted chicken kalamaki with pita bread and homemade sauce"
+#~ msgstr ""
+#~ "Φρεσκοκομμενο καλαμακι κοτόπουλο συνοδευόμενο απο πιτάκι και σπιτική σος"
+
+#~ msgid "Beef patty with 100% fresh beef meat and pita bread"
+#~ msgstr "Μοσχαρίσιο μπιφτέκι απο 100% φρέσκο κιμά συνοδευόμενο απο πιτάκι"

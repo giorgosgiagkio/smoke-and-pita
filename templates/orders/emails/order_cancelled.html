@@ -1,0 +1,89 @@
+
+{% extends 'orders/emails/base_email.html' %}
+
+{% block content %}
+
+<div style="text-align:center; margin-bottom:30px;">
+
+    <h2 style="color:#D6AD55; font-size:26px; letter-spacing:2px;">
+
+        ORDER CANCELLED
+
+    </h2>
+
+    <span style="display:inline-block; background-color:#DC2626; color:#ffffff; padding:7px 18px; border-radius:20px; font-size:12px; font-weight:bold;">
+
+        CANCELLED
+
+    </span>
+
+</div>
+
+<p>
+
+    Hello <strong>{{ order.customer_name }}</strong>,
+
+</p>
+
+<p>
+
+    We would like to inform you that your order has been cancelled.
+
+</p>
+
+<div style="background-color:#303030; border-left:4px solid #DC2626; padding:20px; margin:25px 0; border-radius:6px;">
+
+    <p style="margin:0;">
+
+        <strong>Order Number:</strong> #{{ order.id }}
+
+    </p>
+
+    <p>
+
+        <strong>Order Total:</strong>
+
+        &euro;{{ order.total_price|floatformat:2 }}
+
+    </p>
+
+    <p style="margin-bottom:0;">
+
+        <strong>Status:</strong>
+
+        <span style="color:#F87171;">
+
+            Cancelled
+
+        </span>
+
+    </p>
+
+</div>
+
+<p>
+
+    We apologize for any inconvenience this may have caused.
+
+</p>
+
+<p>
+
+    If you have any questions regarding your cancelled order,
+    please contact our restaurant.
+
+</p>
+
+<p>
+
+    We hope to serve you again soon.
+
+</p>
+
+<p style="color:#D6AD55; font-weight:bold;">
+
+    The SMOKE &amp; PITA Team
+
+</p>
+
+{% endblock %}

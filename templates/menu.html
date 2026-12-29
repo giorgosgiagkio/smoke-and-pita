@@ -1,0 +1,107 @@
+
+{% extends 'layout.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}
+    {% trans "Menu" %} | SMOKE & PITA
+{% endblock %}
+
+{% block content %}
+
+<section class="menu-section">
+
+    <h1>{% trans "Our Menu" %}</h1>
+
+    <!-- API configuration -->
+    <div
+        id="menu-config"
+        data-api-url="/api/products/"
+        data-add-url-template="{% url 'add_to_cart' 0 %}"
+        data-loading="{% trans 'Loading products...' %}"
+        data-error="{% trans 'Could not load products. Please try again.' %}"
+        data-empty="{% trans 'No products available yet.' %}"
+        data-qty="{% trans 'Qty:' %}"
+        data-add="{% trans 'Add to Cart' %}"
+        data-offer="{% trans 'OFFER' %}"
+        data-added="{% trans 'Product added to cart!' %}"
+    ></div>
+
+    <!-- CSRF token for dynamically created forms -->
+    <form id="csrf-token-form" hidden>
+        {% csrf_token %}
+    </form>
+
+    <div class="menu-container">
+
+        <!-- Categories -->
+        <aside class="menu-categories">
+            <ul>
+                <li>
+                    <button type="button" class="category-btn active" data-category="all">
+                        {% trans "All Products" %}
+                    </button>
+                </li>
+
+                <li>
+                    <button type="button" class="category-btn" data-category="starters">
+                        {% trans "Starters" %}
+                    </button>
+                </li>
+
+                <li>
+                    <button type="button" class="category-btn" data-category="salads">
+                        {% trans "Salads" %}
+                    </button>
+                </li>
+
+                <li>
+                    <button type="button" class="category-btn" data-category="tylixta">
+                        {% trans "Pitas" %}
+                    </button>
+                </li>
+
+                <li>
+                    <button type="button" class="category-btn" data-category="skewers">
+                        {% trans "Skewers" %}
+                    </button>
+                </li>
+
+                <li>
+                    <button type="button" class="category-btn" data-category="platters">
+                        {% trans "Platters" %}
+                    </button>
+                </li>
+
+                <li>
+                    <button type="button" class="category-btn" data-category="drinks">
+                        {% trans "Drinks" %}
+                    </button>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Products loaded from API -->
+    <div class="menu-products">
+
+        <!-- Live Search -->
+        <div class="menu-search">
+
+            <input
+                type="text"
+                id="product-search"
+                placeholder="{% trans 'Search products...' %}"
+                autocomplete="off"
+            >
+
+            <span class="search-icon">⌕</span>
+
+        </div>
+
+    <div class="product-grid" id="product-grid">
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,225 @@
+
+{% load static %}
+{% load i18n %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+            Owner Dashboard
+        {% endblock %} | SMOKE &amp; PITA
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/dashboard.css' %}">
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="dashboard-sidebar">
+
+        <a href="{% url 'dashboard:overview' %}"
+           class="dashboard-logo">
+
+            SMOKE <span>&amp;</span> PITA
+
+        </a>
+
+        <p class="dashboard-role">
+            OWNER PANEL
+        </p>
+
+        <nav class="dashboard-navigation">
+
+            <p class="navigation-label">
+                MANAGEMENT
+            </p>
+
+            <!-- OVERVIEW -->
+
+            <a href="{% url 'dashboard:overview' %}"
+               class="dashboard-nav-link {% if request.resolver_match.url_name == 'overview' %}active{% endif %}">
+
+                <span>▦</span> Overview
+
+            </a>
+
+
+            <!-- RESERVATIONS -->
+
+            <a href="{% url 'dashboard:reservations' %}"
+               class="dashboard-nav-link {% if request.resolver_match.url_name == 'reservations' %}active{% endif %}">
+
+                <span>▣</span> Reservations
+
+            </a>
+
+
+            <!-- ORDERS -->
+
+            <a href="{% url 'dashboard:orders' %}"
+               class="dashboard-nav-link {% if request.resolver_match.url_name == 'orders' or request.resolver_match.url_name == 'order-detail' %}active{% endif %}">
+
+                <span>▤</span> Orders
+
+            </a>
+
+
+            <!-- PRODUCTS -->
+
+            <a href="{% url 'dashboard:products' %}"
+               class="dashboard-nav-link {% if request.resolver_match.url_name == 'products' or request.resolver_match.url_name == 'product-create' or request.resolver_match.url_name == 'product-edit' %}active{% endif %}">
+
+                <span>☰</span> Products
+
+            </a>
+
+
+            <!-- TABLES -->
+
+            <a href="{% url 'dashboard:tables' %}"
+               class="dashboard-nav-link {% if request.resolver_match.url_name == 'tables' or request.resolver_match.url_name == 'table-create' or request.resolver_match.url_name == 'table-edit' or request.resolver_match.url_name == 'table-availability' or request.resolver_match.url_name == 'table-schedule' %}active{% endif %}">
+
+                <span>▦</span> Tables
+
+            </a>
+
+
+            <!-- OFFERS -->
+
+            <span class="dashboard-nav-link disabled">
+
+                <span>★</span> Offers
+
+            </span>
+
+
+            <!-- COUPONS -->
+
+            <span class="dashboard-nav-link disabled">
+
+                <span>◇</span> Coupons
+
+            </span>
+
+
+            <!-- CUSTOMERS -->
+
+            <span class="dashboard-nav-link disabled">
+
+                <span>♙</span> Customers
+
+            </span>
+
+
+            <!-- MESSAGES -->
+
+            <span class="dashboard-nav-link disabled">
+
+                <span>✉</span> Messages
+
+            </span>
+
+
+            <!-- ANALYTICS -->
+
+            <span class="dashboard-nav-link disabled">
+
+                <span>▥</span> Analytics
+
+            </span>
+
+        </nav>
+
+        <div class="dashboard-sidebar-bottom">
+
+            <a href="{% url 'home' %}"
+               class="dashboard-nav-link">
+
+                ← Back to website
+
+            </a>
+
+            <form method="post"
+                  action="{% url 'logout' %}">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="dashboard-logout">
+
+                    Logout
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN AREA -->
+
+    <div class="dashboard-main">
+
+        <header class="dashboard-topbar">
+
+            <div>
+
+                <p class="dashboard-topbar-label">
+                    RESTAURANT MANAGEMENT
+                </p>
+
+            </div>
+
+            <div class="dashboard-user">
+
+                <div class="dashboard-avatar">
+
+                    {{ user.username|first|upper }}
+
+                </div>
+
+                <div>
+
+                    <strong>{{ user.username }}</strong>
+
+                    <small>Owner</small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <main class="dashboard-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+</div>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

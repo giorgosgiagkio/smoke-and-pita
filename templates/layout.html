@@ -1,0 +1,295 @@
+
+{% load static %}
+{% load i18n %}
+
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+
+    <title>{% block title %}SMOKE &amp; PITA{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <div class="site-layout">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <button type="button"
+                    class="sidebar-toggle"
+                    id="sidebar-toggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    aria-controls="sidebar">
+                ☰
+            </button>
+
+            <a href="{% url 'home' %}" class="logo">
+                SMOKE <span>&amp;</span> PITA
+            </a>
+
+            <div class="topbar-space"></div>
+
+        </header>
+
+        <!-- SIDEBAR OVERLAY -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <nav class="sidebar-navigation" aria-label="Main navigation">
+
+                <ul class="nav-links">
+                    <li>
+                        <a href="{% url 'reservation-page' %}">
+                            <span class="sidebar-icon">▦</span>
+                            {% trans "Reservations" %}
+                        </a>
+                    </li>
+                    {% if user.is_authenticated %}
+
+                        <li>
+                            <a href="{% url 'my-reservations' %}">
+                                <span class="sidebar-icon">▣</span>
+                                {% trans "My Reservations" %}
+                            </a>
+                        </li>
+
+                    {% endif %}
+
+                    <li>
+                        <a href="{% url 'home' %}">
+                            <span class="sidebar-icon">⌂</span>
+                            {% trans "Home" %}
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'menu' %}">
+                            <span class="sidebar-icon">☰</span>
+                            {% trans "Menu" %}
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'contact' %}">
+                            <span class="sidebar-icon">✉</span>
+                            {% trans "Contact" %}
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="{% url 'cart' %}" class="cart-link">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-text">{% trans "Cart" %}</span>
+
+                    <span class="cart-count">
+                        {{ cart_count|default:0 }}
+                    </span>
+                </a>
+
+                <div class="sidebar-account">
+
+                    {% if user.is_authenticated %}
+
+                        <span class="welcome-user">
+                            {% trans "Hello" %}, {{ user.username }}
+                        </span>
+
+                        <form method="POST"
+                              action="{% url 'logout' %}"
+                              class="logout-form">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="logout-btn">
+                                {% trans "Logout" %}
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <a href="{% url 'login' %}" class="login-btn">
+                            {% trans "Login" %}
+                        </a>
+
+                        <a href="{% url 'register' %}" class="register-btn">
+                            {% trans "Register" %}
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="language-switcher">
+
+                    <form action="{% url 'set_language' %}" method="post">
+
+                        {% csrf_token %}
+
+                        <input name="next"
+                               type="hidden"
+                               value="{{ request.get_full_path }}">
+
+                        <button type="submit"
+                                name="language"
+                                value="en"
+                                title="English"
+                                aria-label="English">
+
+                            <img src="{% static 'images/eu-flag.png' %}"
+                                 alt="English">
+                        </button>
+
+                        <button type="submit"
+                                name="language"
+                                value="el"
+                                title="Ελληνικά"
+                                aria-label="Ελληνικά">
+
+                            <img src="{% static 'images/gr-flag.png' %}"
+                                 alt="Ελληνικά">
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+
+        <!-- =========================
+             FOOTER
+        ========================= -->
+
+        <footer class="site-footer">
+
+            <div class="footer-container">
+
+                <div class="footer-brand">
+
+                    <a href="{% url 'home' %}" class="footer-logo">
+                        SMOKE <span>&amp;</span> PITA
+                    </a>
+
+                    <p class="footer-tagline">
+                        {% trans "Authentic Greek Street Food" %}
+                    </p>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <a href="{% url 'privacy_policy' %}">
+                        {% trans "Privacy Policy" %}
+                    </a>
+
+                    <a href="{% url 'terms_conditions' %}">
+                        {% trans "Terms & Conditions" %}
+                    </a>
+
+                    <a href="{% url 'cookie_policy' %}">
+                        {% trans "Cookie Policy" %}
+                    </a>
+
+                </div>
+
+
+                <div class="footer-divider"></div>
+
+                <div class="footer-bottom">
+
+                    <p>
+                        &copy; {% now "Y" %} SMOKE &amp; PITA.
+                        {% trans "All rights reserved." %}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+    {% block extra_js %}{% endblock %}
+
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="{% static 'js/menu.js' %}" defer></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const toggle = document.getElementById("sidebar-toggle");
+            const sidebar = document.getElementById("sidebar");
+            const overlay = document.getElementById("sidebar-overlay");
+
+            function openSidebar() {
+                sidebar.classList.add("open");
+                overlay.classList.add("visible");
+                toggle.setAttribute("aria-expanded", "true");
+                toggle.setAttribute("aria-label", "Close navigation");
+                document.body.classList.add("sidebar-open");
+            }
+
+            function closeSidebar() {
+                sidebar.classList.remove("open");
+                overlay.classList.remove("visible");
+                toggle.setAttribute("aria-expanded", "false");
+                toggle.setAttribute("aria-label", "Open navigation");
+                document.body.classList.remove("sidebar-open");
+            }
+
+            toggle.addEventListener("click", function () {
+
+                if (sidebar.classList.contains("open")) {
+                    closeSidebar();
+                } else {
+                    openSidebar();
+                }
+
+            });
+
+            overlay.addEventListener("click", closeSidebar);
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    closeSidebar();
+                }
+            });
+
+            sidebar.querySelectorAll("a").forEach(function (link) {
+                link.addEventListener("click", closeSidebar);
+            });
+
+        });
+    </script>
+
+</body>
+</html>

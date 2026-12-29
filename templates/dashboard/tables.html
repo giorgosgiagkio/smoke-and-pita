@@ -1,0 +1,320 @@
+
+{% extends 'dashboard/layout.html' %}
+
+{% block title %}
+    Table Management
+{% endblock %}
+
+
+{% block content %}
+
+<section class="dashboard-heading table-page-heading">
+
+    <div>
+
+        <p class="dashboard-eyebrow">
+            RESTAURANT MANAGEMENT
+        </p>
+
+        <h1>Table Management</h1>
+
+        <p>
+            Manage your restaurant tables and seating capacity.
+        </p>
+
+    </div>
+
+
+    <div class="table-heading-actions">
+
+        <a href="{% url 'dashboard:table-availability' %}"
+        class="dashboard-secondary-btn">
+
+            Check Availability
+
+        </a>
+
+        <a href="{% url 'dashboard:table-create' %}"
+        class="dashboard-primary-btn">
+
+            + Add Table
+
+        </a>
+
+    </div>
+
+
+</section>
+
+
+<!-- SUCCESS / ERROR MESSAGES -->
+
+{% if messages %}
+
+    <div class="dashboard-messages">
+
+        {% for message in messages %}
+
+            <div class="dashboard-message {{ message.tags }}">
+
+                {{ message }}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+{% endif %}
+
+
+<!-- TABLE STATISTICS -->
+
+<div class="dashboard-stats-grid">
+
+    <article class="dashboard-stat-card">
+
+        <span class="stat-icon">▦</span>
+
+        <p>Total Tables</p>
+
+        <h2>{{ total_tables }}</h2>
+
+        <small>All restaurant tables</small>
+
+    </article>
+
+
+    <article class="dashboard-stat-card">
+
+        <span class="stat-icon">✓</span>
+
+        <p>Active Tables</p>
+
+        <h2>{{ active_tables }}</h2>
+
+        <small>Enabled for reservations</small>
+
+    </article>
+
+
+    <article class="dashboard-stat-card">
+
+        <span class="stat-icon">×</span>
+
+        <p>Inactive Tables</p>
+
+        <h2>{{ inactive_tables }}</h2>
+
+        <small>Disabled for reservations</small>
+
+    </article>
+
+
+    <article class="dashboard-stat-card">
+
+        <span class="stat-icon">♙</span>
+
+        <p>Total Capacity</p>
+
+        <h2>{{ total_capacity }}</h2>
+
+        <small>Total restaurant seats</small>
+
+    </article>
+
+
+    <article class="dashboard-stat-card">
+
+        <span class="stat-icon">♙</span>
+
+        <p>Active Capacity</p>
+
+        <h2>{{ active_capacity }}</h2>
+
+        <small>Seats in active tables</small>
+
+    </article>
+
+</div>
+
+
+<!-- CAPACITY DISTRIBUTION -->
+
+<section class="dashboard-panel analytics-panel">
+
+    <div class="dashboard-panel-header">
+
+        <h2>Seating Capacity</h2>
+
+        <p>Restaurant table distribution</p>
+
+    </div>
+
+    <div class="analytics-comparison-grid">
+
+        {% for item in capacity_distribution %}
+
+            <article class="analytics-comparison-card">
+
+                <p>{{ item.capacity }}-Seat Tables</p>
+
+                <h2>{{ item.total }}</h2>
+
+                <small>Registered tables</small>
+
+            </article>
+
+        {% empty %}
+
+            <p>No tables registered.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- RESTAURANT TABLES -->
+
+<section class="dashboard-panel">
+
+    <div class="dashboard-panel-header">
+
+        <h2>Restaurant Tables</h2>
+
+        <p>{{ total_tables }} registered tables</p>
+
+    </div>
+
+
+    <div class="restaurant-tables-grid">
+
+        {% for table in tables %}
+
+            <article class="restaurant-table-card {% if not table.is_active %}table-inactive{% endif %}">
+
+                <div class="restaurant-table-header">
+
+                    <h3>Table {{ table.table_number }}</h3>
+
+                    {% if table.is_active %}
+
+                        <span class="table-status active">
+
+                            Active
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="table-status inactive">
+
+                            Inactive
+
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- TABLE VISUAL -->
+
+                <div class="restaurant-table-visual">
+
+                    <span>▦</span>
+
+                    <strong>
+                        T{{ table.table_number }}
+                    </strong>
+
+                </div>
+
+
+                <!-- CAPACITY -->
+
+                <div class="restaurant-table-info">
+
+                    <p>Seating Capacity</p>
+
+                    <strong>
+
+                        {{ table.capacity }} Guests
+
+                    </strong>
+
+                </div>
+
+
+                <!-- MANAGEMENT ACTIONS -->
+
+                <div class="restaurant-table-actions">
+                    <a href="{% url 'dashboard:table-schedule' table.id %}"
+                        class="table-action-btn table-schedule-btn">
+
+                        View Schedule
+
+                    </a>
+                    
+
+                    <a href="{% url 'dashboard:table-edit' table.id %}"
+                       class="table-action-btn table-edit-btn">
+
+                        Edit Table
+
+                    </a>
+
+
+                    <form method="post"
+                          action="{% url 'dashboard:table-action' table.id %}">
+
+                        {% csrf_token %}
+
+                        {% if table.is_active %}
+
+                            <button type="submit"
+                                    name="action"
+                                    value="deactivate"
+                                    class="table-action-btn table-deactivate-btn"
+                                    onclick="return confirm('Are you sure you want to deactivate this table?');">
+
+                                Deactivate
+
+                            </button>
+
+                        {% else %}
+
+                            <button type="submit"
+                                    name="action"
+                                    value="activate"
+                                    class="table-action-btn table-activate-btn">
+
+                                Activate
+
+                            </button>
+
+                        {% endif %}
+
+                    </form>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="dashboard-empty-state">
+
+                No restaurant tables found.
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

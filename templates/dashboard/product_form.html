@@ -1,0 +1,348 @@
+{% extends 'dashboard/layout.html' %}
+{% load i18n %}
+
+{% block title %}
+    {{ page_title }} | SMOKE & PITA
+{% endblock %}
+
+{% block content %}
+
+<!-- ===================================
+     PAGE HEADING
+==================================== -->
+
+<div class="dashboard-heading">
+
+    <div class="product-heading-row">
+
+        <div>
+
+            <p class="dashboard-eyebrow">
+                {% trans "PRODUCT MANAGEMENT" %}
+            </p>
+
+            <h1>{{ page_title }}</h1>
+
+            <p>{{ page_description }}</p>
+
+        </div>
+
+        <a href="{% url 'dashboard:products' %}"
+           class="dashboard-secondary-btn">
+
+            &larr; {% trans "Back to Products" %}
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- ===================================
+     PRODUCT FORM PANEL
+==================================== -->
+
+<section class="dashboard-panel product-form-panel">
+
+    <div class="dashboard-panel-header">
+
+        <h2>{% trans "Product Information" %}</h2>
+
+        <p>{% trans "Manage your restaurant product details." %}</p>
+
+    </div>
+
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="dashboard-product-form">
+
+        {% csrf_token %}
+
+
+        <!-- NON FIELD ERRORS -->
+
+        {% if form.non_field_errors %}
+
+            <div class="dashboard-form-errors"
+                 role="alert">
+
+                {{ form.non_field_errors }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- SOURCE LANGUAGE -->
+
+        <div class="dashboard-form-group">
+
+            <label for="{{ form.source_language.id_for_label }}">
+
+                {{ form.source_language.label }}
+
+            </label>
+
+            {{ form.source_language }}
+
+            {% if is_edit %}
+
+                <small>
+                    {% trans "The primary fields use the current site language. The other language can be edited below." %}
+                </small>
+
+            {% else %}
+
+                <small>
+                    {% trans "Choose the language you will use for the product name and description." %}
+                </small>
+
+            {% endif %}
+
+            {% for error in form.source_language.errors %}
+
+                <p class="dashboard-field-error">
+                    {{ error }}
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- PRODUCT NAME -->
+
+        <div class="dashboard-form-group">
+
+            <label for="{{ form.name.id_for_label }}">
+                {% trans "Product Name" %} *
+            </label>
+
+            {{ form.name }}
+
+            {% for error in form.name.errors %}
+
+                <p class="dashboard-field-error">
+                    {{ error }}
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- CATEGORY -->
+
+        <div class="dashboard-form-group">
+
+            <label for="{{ form.category.id_for_label }}">
+                {% trans "Category" %} *
+            </label>
+
+            {{ form.category }}
+
+            {% for error in form.category.errors %}
+
+                <p class="dashboard-field-error">
+                    {{ error }}
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- DESCRIPTION -->
+
+        <div class="dashboard-form-group">
+
+            <label for="{{ form.description.id_for_label }}">
+                {% trans "Description" %} *
+            </label>
+
+            {{ form.description }}
+
+            {% for error in form.description.errors %}
+
+                <p class="dashboard-field-error">
+                    {{ error }}
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- ===================================
+             TRANSLATED PRODUCT NAME
+        ==================================== -->
+
+        <div class="dashboard-form-group">
+
+            <label for="{{ form.translated_name.id_for_label }}">
+
+                {{ form.translated_name.label }}
+
+            </label>
+
+            {{ form.translated_name }}
+
+            {% for error in form.translated_name.errors %}
+
+                <p class="dashboard-field-error">
+                    {{ error }}
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- ===================================
+             TRANSLATED DESCRIPTION
+        ==================================== -->
+
+        <div class="dashboard-form-group">
+
+            <label for="{{ form.translated_description.id_for_label }}">
+
+                {{ form.translated_description.label }}
+
+            </label>
+
+            {{ form.translated_description }}
+
+            <small>
+                {% trans "Leave these fields empty for automatic translation. If the original text changes, an unchanged translation is regenerated. Review ingredient translations before publishing." %}
+            </small>
+
+            {% for error in form.translated_description.errors %}
+
+                <p class="dashboard-field-error">
+                    {{ error }}
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- REGULAR PRICE -->
+
+        <div class="dashboard-form-group">
+
+            <label for="{{ form.price.id_for_label }}">
+                {% trans "Regular Price (€)" %} *
+            </label>
+
+            {{ form.price }}
+
+            {% for error in form.price.errors %}
+
+                <p class="dashboard-field-error">
+                    {{ error }}
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- PRODUCT IMAGE -->
+
+        <div class="dashboard-form-group">
+
+            <label for="{{ form.image.id_for_label }}">
+                {% trans "Product Image" %}
+            </label>
+
+            {% if is_edit and product.image %}
+
+                <div class="product-current-image">
+
+                    <img src="{{ product.image.url }}"
+                         alt="{{ product.name }}">
+
+                    <small>
+                        {% trans "Current product image" %}
+                    </small>
+
+                </div>
+
+            {% endif %}
+
+            {{ form.image }}
+
+            {% if form.image.help_text %}
+
+                <small>
+                    {{ form.image.help_text }}
+                </small>
+
+            {% endif %}
+
+            {% for error in form.image.errors %}
+
+                <p class="dashboard-field-error">
+                    {{ error }}
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- PRODUCT AVAILABILITY -->
+
+        <div class="dashboard-checkbox-group">
+
+            <label for="{{ form.available.id_for_label }}">
+
+                {{ form.available }}
+
+                {% trans "Available for ordering" %}
+
+            </label>
+
+            <small>
+                {{ form.available.help_text }}
+            </small>
+
+            {% for error in form.available.errors %}
+
+                <p class="dashboard-field-error">
+                    {{ error }}
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- FORM ACTIONS -->
+
+        <div class="dashboard-form-actions">
+
+            <button type="submit"
+                    class="dashboard-primary-btn">
+
+                {{ submit_label }}
+
+            </button>
+
+            <a href="{% url 'dashboard:products' %}"
+               class="dashboard-secondary-btn">
+
+                {% trans "Cancel" %}
+
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,63 @@
+
+{% extends 'orders/emails/base_email.html' %}
+
+{% block content %}
+
+<div style="text-align:center; margin-bottom:30px;">
+
+    <h2 style="color:#D6AD55; font-size:26px; letter-spacing:2px;">
+
+        ORDER RECEIVED
+
+    </h2>
+
+    <span style="display:inline-block; background-color:#D6AD55; color:#171717; padding:7px 18px; border-radius:20px; font-size:12px; font-weight:bold;">
+
+        PENDING
+
+    </span>
+
+</div>
+
+<p>
+
+    Hello <strong>{{ order.customer_name }}</strong>,
+
+</p>
+
+<p>
+
+    Thank you for placing your order with SMOKE &amp; PITA!
+
+</p>
+
+<p>
+
+    We have successfully received your order.
+    Our team will review it and notify you once it has been confirmed.
+
+</p>
+
+{% include 'orders/emails/order_summary.html' %}
+
+<p>
+
+    <strong>Delivery Address:</strong><br>
+
+    {{ order.customer_address }}
+
+</p>
+
+<p>
+
+    We will keep you updated on the progress of your order.
+
+</p>
+
+<p style="color:#D6AD55; font-weight:bold;">
+
+    See you soon!
+
+</p>
+
+{% endblock %}

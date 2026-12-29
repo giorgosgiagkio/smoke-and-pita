@@ -1,0 +1,102 @@
+{% extends 'dashboard/layout.html' %}
+{% load tz %}
+{% block title %}Table Schedule{% endblock %}
+{% block content %}
+<section class="dashboard-heading table-page-heading">
+    <div>
+        <p class="dashboard-eyebrow">RESTAURANT MANAGEMENT</p>
+        <h1>Table {{ table.table_number }} — Reservation Schedule</h1>
+        <p>{{ table.capacity }} Guests · {% if table.is_active %}Active{% else %}Inactive{% endif %}</p>
+    </div>
+    <a href="{% url 'dashboard:tables' %}" class="dashboard-secondary-btn">← Back to Tables</a>
+</section>
+<section class="dashboard-panel availability-filter-panel">
+    <div class="dashboard-panel-header"><h2>Select Date</h2></div>
+    <form method="get" class="availability-filter-form">
+        <div class="dashboard-form-group">
+            {{ form.date.label_tag }}
+            {{ form.date }}
+            {{ form.date.errors }}
+        </div>
+        <button type="submit" class="dashboard-primary-btn">View Schedule</button>
+        <a href="{% url 'dashboard:table-schedule' table.id %}" class="dashboard-secondary-btn">Today</a>
+    </form>
+    {{ form.non_field_errors }}
+</section>
+{% if schedule %}
+<div class="availability-selected-period">
+    <div><span>Selected Date</span><strong>{{ schedule.selected_date|date:"l, d F Y" }}</strong></div>
+    <div><span>Operating Hours</span><strong>{{ schedule.opening_time|localtime|date:"H:i" }} – {{ schedule.closing_time|localtime|date:"H:i" }}</strong></div>
+</div>
+<div class="dashboard-stats-grid">
+    <article class="dashboard-stat-card"><p>Total Reservations</p><h2>{{ schedule.statistics.total_reservations }}</h2><small>All statuses</small></article>
+    <article class="dashboard-stat-card"><p>Booked Guests</p><h2>{{ schedule.statistics.total_guests }}</h2><small>Pending, confirmed and completed</small></article>
+    <article class="dashboard-stat-card"><p>Reserved Time</p><h2>{{ schedule.statistics.reserved_minutes }} min</h2><small>Without double counting</small></article>
+    <article class="dashboard-stat-card"><p>Booked Time</p><h2>{{ schedule.statistics.occupancy_rate }}%</h2><small>Of operating hours</small></article>
+</div>
+<section class="dashboard-panel">
+    <div class="dashboard-panel-header"><h2>Daily Timeline</h2><p>12:00 – 00:00 · All reservation statuses</p></div>
+    <div class="schedule-timeline" id="schedule-timeline">
+        <div class="schedule-axis" aria-hidden="true"></div>
+        <div class="schedule-tracks">
+        {% for reservation in schedule.reservations %}
+            <div class="schedule-track">
+                <div class="schedule-event {{ reservation.status }}" data-start="{{ reservation.start_time|localtime|date:'c' }}" data-end="{{ reservation.end_time|localtime|date:'c' }}">
+                    <strong>#{{ reservation.id }} · {{ reservation.get_status_display }}</strong>
+                    <span>{{ reservation.start_time|localtime|date:"H:i" }} – {{ reservation.end_time|localtime|date:"H:i" }}</span>
+                </div>
+            </div>
+        {% empty %}
+            <p class="dashboard-empty-state">No reservations for this date.</p>
+        {% endfor %}
+        </div>
+    </div>
+    <div class="schedule-utilization"><span>Booked time: {{ schedule.statistics.occupancy_rate }}%</span><progress max="100" value="{{ schedule.statistics.occupancy_rate|floatformat:'1u' }}"></progress></div>
+</section>
+<section class="dashboard-panel">
+    <div class="dashboard-panel-header"><h2>Reservation Details</h2></div>
+    <div class="schedule-details-grid">
+    {% for reservation in schedule.reservations %}
+        <article class="availability-reservation-item">
+            <div class="availability-reservation-header"><strong>#{{ reservation.id }}</strong><span class="dashboard-status {{ reservation.status }}">{{ reservation.get_status_display }}</span></div>
+            <p class="availability-customer">{{ reservation.full_name }}</p>
+            <p>Time: {{ reservation.start_time|localtime|date:"H:i" }} – {{ reservation.end_time|localtime|date:"H:i" }}</p>
+            <p>Guests: {{ reservation.number_of_guests }}</p>
+            <p>Phone: {{ reservation.phone }}</p>
+            <p>Email: {{ reservation.email }}</p>
+            {% if reservation.special_requests %}<p class="availability-special-requests">Special Requests: {{ reservation.special_requests }}</p>{% endif %}
+        </article>
+    {% empty %}<p class="dashboard-empty-state">No reservations found.</p>{% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}
+{% block extra_js %}
+{{ block.super }}
+{% if schedule %}
+<script>
+(function () {
+    const timeline = document.getElementById('schedule-timeline');
+    const opening = Date.parse('{{ schedule.opening_time|localtime|date:"c" }}');
+    const closing = Date.parse('{{ schedule.closing_time|localtime|date:"c" }}');
+    const duration = closing - opening;
+    if (!timeline || !Number.isFinite(duration) || duration <= 0) return;
+    const axis = timeline.querySelector('.schedule-axis');
+    for (let i = 0; i <= 12; i++) {
+        const tick = document.createElement('span');
+        tick.textContent = String((12 + i) % 24).padStart(2, '0') + ':00';
+        tick.style.left = (i / 12 * 100) + '%';
+        axis.appendChild(tick);
+    }
+    timeline.querySelectorAll('.schedule-event').forEach(event => {
+        const start = Math.max(opening, Date.parse(event.dataset.start));
+        const end = Math.min(closing, Date.parse(event.dataset.end));
+        if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) return;
+        event.style.left = ((start - opening) / duration * 100) + '%';
+        event.style.width = ((end - start) / duration * 100) + '%';
+    });
+    timeline.classList.add('schedule-ready');
+})();
+</script>
+{% endif %}
+{% endblock %}

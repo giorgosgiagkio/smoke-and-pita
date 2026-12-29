@@ -1,0 +1,93 @@
+{% extends 'dashboard/layout.html' %}
+{% load tz %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block content %}
+<div class="od-page">
+    <div class="od-toolbar od-no-print">
+        <a class="dashboard-secondary-btn" href="{% url 'dashboard:orders' %}">← Back to Orders</a>
+        <button type="button" class="dashboard-primary-btn" onclick="window.print()">Print Order</button>
+    </div>
+    {% if messages %}
+    <div class="dashboard-messages od-no-print" aria-live="polite">
+        {% for message in messages %}<p class="od-message {{ message.tags }}">{{ message }}</p>{% endfor %}
+    </div>
+    {% endif %}
+    <section class="dashboard-heading">
+        <p class="dashboard-eyebrow">SMOKE &amp; PITA · ORDER DETAILS</p>
+        <div class="od-toolbar"><h1>Order #{{ order.id }}</h1><span class="order-status {{ order.status }}">{{ order.get_status_display }}</span></div>
+        <p>{{ order.created_at|localtime|date:'d/m/Y H:i' }}</p>
+    </section>
+    <div class="od-grid">
+        <article class="dashboard-stat-card"><p>Order Total</p><h2>€{{ order.total_price|floatformat:2 }}</h2></article>
+        <article class="dashboard-stat-card"><p>Total Quantity</p><h2>{{ total_quantity }}</h2></article>
+        <article class="dashboard-stat-card"><p>Payment Method</p><h2>{{ order.get_payment_method_display }}</h2></article>
+    </div>
+    <div class="od-grid od-info-grid">
+        <section class="dashboard-panel od-panel">
+            <h2>Customer Information</h2>
+            <dl class="od-fields">
+            <dt>Full Name</dt>
+            <dd>{{ order.customer_name|default:'—' }}</dd>
+
+            <dt>Email Address</dt>
+            <dd>
+                {% if order.customer_email %}
+
+                    <a href="mailto:{{ order.customer_email|urlencode }}"
+                    class="od-email-link">
+
+                        {{ order.customer_email }}
+
+                    </a>
+
+                {% else %}
+
+                    Not provided
+
+                {% endif %}
+            </dd>
+
+            <dt>Phone</dt>
+            <dd>{{ order.customer_phone|default:'—' }}</dd>
+                <dt>Delivery Address</dt><dd>{{ order.customer_address|default:'—' }}</dd>
+                <dt>Account</dt><dd>{% if order.customer %}{{ order.customer.username }}{% else %}No linked account{% endif %}</dd>
+                <dt>Delivery Time</dt><dd>{{ order.get_delivery_time_display }}</dd>
+            </dl>
+        </section>
+        <section class="dashboard-panel od-panel">
+            <h2>Order Timeline</h2>
+            <dl class="od-fields">
+                <dt>Created</dt><dd>{{ order.created_at|localtime|date:'d/m/Y H:i' }}</dd>
+                <dt>Confirmed</dt><dd>{{ order.confirmed_at|localtime|date:'d/m/Y H:i'|default:'—' }}</dd>
+                <dt>Preparing</dt><dd>{{ order.preparing_at|localtime|date:'d/m/Y H:i'|default:'—' }}</dd>
+                <dt>Ready</dt><dd>{{ order.ready_at|localtime|date:'d/m/Y H:i'|default:'—' }}</dd>
+                <dt>Completed</dt><dd>{{ order.completed_at|localtime|date:'d/m/Y H:i'|default:'—' }}</dd>
+                {% if order.status == 'cancelled' %}<dt>Cancelled</dt><dd>{{ order.cancelled_at|localtime|date:'d/m/Y H:i'|default:'—' }}</dd>{% endif %}
+            </dl>
+        </section>
+    </div>
+    <section class="dashboard-panel od-panel">
+        <h2>Order Items</h2>
+        <div class="order-items-scroll"><table class="order-items-table">
+            <thead><tr><th>Product</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead>
+            <tbody>{% for item in order.items.all %}<tr><td>{{ item.product.name }}</td><td>{{ item.quantity }}</td><td>€{{ item.unit_price|floatformat:2 }}</td><td>€{{ item.line_total|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="4">No order items.</td></tr>{% endfor %}</tbody>
+        </table></div>
+        <p class="od-total">Grand Total: €{{ order.total_price|floatformat:2 }}</p>
+    </section>
+    <section class="dashboard-panel od-panel od-no-print">
+        <h2>Order Actions</h2>
+        {% if available_actions %}
+        <div class="od-actions">
+            {% for action in available_actions %}
+            <form method="post" action="{% url 'dashboard:order-action' order.id %}" {% if action == 'cancelled' %}onsubmit="return confirm('Are you sure you want to cancel this order?');"{% endif %}>
+                {% csrf_token %}
+                <input type="hidden" name="status" value="{{ action }}">
+                <input type="hidden" name="return_to" value="detail">
+                <button type="submit" class="{% if action == 'cancelled' %}od-cancel{% else %}dashboard-primary-btn{% endif %}">{% if action == 'confirmed' %}Confirm Order{% elif action == 'preparing' %}Start Preparing{% elif action == 'ready' %}Mark Ready{% elif action == 'completed' %}Complete Order{% elif action == 'cancelled' %}Cancel Order{% else %}{{ action|capfirst }}{% endif %}</button>
+            </form>
+            {% endfor %}
+        </div>
+        {% else %}<p>No further actions available.</p>{% endif %}
+    </section>
+</div>
+{% endblock %}

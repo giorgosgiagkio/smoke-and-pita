@@ -1,0 +1,231 @@
+
+{% extends 'layout.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}
+    SMOKE & PITA | Home
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================
+     HERO IMAGE SLIDER
+========================= -->
+
+<section class="hero">
+
+    <div class="hero-slider">
+
+        <div class="hero-slide active">
+            <img
+                src="{% static 'images/hero1.png' %}"
+                alt="Baguette with pancetta"
+            >
+        </div>
+
+        <div class="hero-slide">
+            <img
+                src="{% static 'images/hero2.png' %}"
+                alt="Pork souvlaki pita"
+            >
+        </div>
+
+        <div class="hero-slide">
+            <img
+                src="{% static 'images/hero3.png' %}"
+                alt="Chicken souvlaki platter"
+            >
+        </div>
+
+    </div>
+
+    <div class="hero-overlay">
+
+        <p id="hero-subtitle">
+            FRESH FROM THE GRILL
+        </p>
+
+        <h1 id="hero-title">
+            TASTE THE FIRE.
+        </h1>
+
+        <a href="{% url 'menu' %}" class="hero-btn">
+            {% trans "EXPLORE MENU" %}   
+        </a>
+
+        <div class="slider-counter">
+
+            <span id="current-slide">01</span>
+
+            <span>/</span>
+
+            <span id="total-slides">03</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     OFFERS & LOCATION
+========================= -->
+
+<div class="home-bottom-grid">
+
+    <!-- TODAY'S OFFERS -->
+
+    <section class="offers-section">
+
+        <div class="section-heading">
+
+            <p>{% trans "DON'T MISS OUT" %}</p>
+
+            <h2>{% trans "TODAY'S OFFERS" %}</h2>
+
+            <span>
+                Special prices, unforgettable taste.
+            </span>
+
+        </div>
+
+        <div class="offers-container">
+
+            {% for product in offers %}
+
+                <div class="offer-card">
+
+                    {% if product.image %}
+
+                        <img
+                            src="{{ product.image.url }}"
+                            alt="{{ product.name }}"
+                            loading="lazy"
+                        >
+
+                    {% endif %}
+
+                    <div class="offer-info">
+
+                        <h3>
+                            {{ product.name }}
+                        </h3>
+
+                        <p>
+                            {{ product.description }}
+                        </p>
+
+                        <div class="offer-prices">
+
+                            <span class="old-price">
+                                €{{ product.price }}
+                            </span>
+
+                            <span class="new-price">
+                                €{{ product.offer_price }}
+                            </span>
+
+                        </div>
+
+                        <form
+                            class="offer-cart-form"
+                            method="POST"
+                            action="{% url 'add_to_cart' product.id %}"
+                        >
+
+                            {% csrf_token %}
+
+                            <input
+                                type="hidden"
+                                name="quantity"
+                                value="1"
+                            >
+
+                            <button
+                                type="submit"
+                                class="offer-add-btn"
+                            >
+                                ADD TO CART
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p class="no-offers">
+                    No offers available right now.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         STORE LOCATION
+    ========================= -->
+
+    <section class="location-section">
+
+        <div class="section-heading">
+
+            <p>{% trans "COME VISIT US" %}</p>
+
+            <h2>{% trans "FIND US" %}</h2>
+
+            <span>
+                {% trans "Good food is just around the corner." %}
+            </span>
+
+        </div>
+
+        <div class="location-card">
+
+            <div class="map-container">
+
+            <iframe
+                src="https://maps.google.com/maps?q=35.33410191353217,25.305064333250474&z=18&output=embed"
+                title="SMOKE & PITA Location"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+
+            </div>
+
+            <div class="location-info">
+
+                <h3>SMOKE &amp; PITA</h3>
+
+                <p>
+                    Ioanni Konstantinidi,<br>
+                    Kato Gouves, Heraklion,<br>
+                    Crete, Greece
+                </p>
+
+                <a
+                    href="https://www.google.com/maps/dir/?api=1&destination=35.33410191353217,25.305064333250474"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="directions-btn"
+                >
+                    {% trans "GET DIRECTIONS" %} ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

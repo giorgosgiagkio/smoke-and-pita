@@ -1,0 +1,176 @@
+{% extends 'dashboard/layout.html' %}
+{% load tz %}
+{% block title %}Order Management{% endblock %}
+{% block content %}
+<section class="dashboard-heading">
+    <p class="dashboard-eyebrow">RESTAURANT MANAGEMENT</p>
+    <h1>Order Management</h1>
+    <p>Monitor and manage customer orders.</p>
+</section>
+{% if messages %}
+<div class="order-action-messages" aria-live="polite">
+    {% for message in messages %}
+    <div class="order-action-message {{ message.tags }}" role="status">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+<div class="dashboard-stats-grid">
+    <article class="dashboard-stat-card"><p>Today's Orders</p><h2>{{ statistics.today_orders }}</h2></article>
+    <article class="dashboard-stat-card order-sales"><p>Today's Sales</p><h2>€{{ statistics.today_revenue|floatformat:2 }}</h2></article>
+    <article class="dashboard-stat-card"><p>Pending</p><h2>{{ statistics.pending_orders }}</h2></article>
+    <article class="dashboard-stat-card"><p>Confirmed</p><h2>{{ statistics.confirmed_orders }}</h2></article>
+    <article class="dashboard-stat-card"><p>Preparing</p><h2>{{ statistics.preparing_orders }}</h2></article>
+    <article class="dashboard-stat-card"><p>Ready</p><h2>{{ statistics.ready_orders }}</h2></article>
+    <article class="dashboard-stat-card"><p>Completed Today</p><h2>{{ statistics.today_completed }}</h2></article>
+    <article class="dashboard-stat-card"><p>Cancelled Today</p><h2>{{ statistics.today_cancelled }}</h2></article>
+    <article class="dashboard-stat-card"><p>Average Completed Order Today</p><h2>€{{ statistics.today_average_order|floatformat:2 }}</h2></article>
+</div>
+<section class="dashboard-panel order-management-panel">
+    <div class="dashboard-panel-header">
+        <h2>Customer Orders</h2>
+        <p>{{ filtered_count }} matching orders · {{ statistics.active_orders }} active orders overall</p>
+    </div>
+    <form method="get" action="{% url 'dashboard:orders' %}" class="order-filters">
+        <div class="dashboard-form-group">
+
+            <label for="order-search">Search</label>
+
+            <input
+                type="text"
+                class="dashboard-form-input"
+                id="order-search"
+                name="search"
+                value="{{ search_query }}"
+                placeholder="Order ID, name, email or phone"
+                autocomplete="off"
+            >
+
+        </div>
+        <div class="dashboard-form-group"><label for="order-status">Status</label><select class="dashboard-form-input" id="order-status" name="status"><option value="">All statuses</option>{% for value, label in status_choices %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+        <div class="dashboard-form-group"><label for="order-date">Created date</label><input class="dashboard-form-input" type="date" id="order-date" name="date" value="{{ selected_date }}"></div>
+        <div class="dashboard-form-group"><label for="order-customer-type">Customer type</label><select class="dashboard-form-input" id="order-customer-type" name="customer_type"><option value="">All customers</option><option value="guest" {% if customer_type == 'guest' %}selected{% endif %}>No linked account</option><option value="registered" {% if customer_type == 'registered' %}selected{% endif %}>Registered</option></select></div>
+        <button class="dashboard-primary-btn" type="submit">Apply Filters</button>
+        <a class="dashboard-secondary-btn" href="{% url 'dashboard:orders' %}">Reset</a>
+    </form>
+    <div class="order-list">
+        {% for order in orders %}
+        <article class="order-card">
+            <div class="order-card-header">
+                <div><h3>Order #{{ order.id }}</h3><p>{{ order.created_at|localtime|date:'d/m/Y H:i' }}</p></div>
+                <span class="order-status {{ order.status }}">{{ order.get_status_display }}</span>
+            </div>
+
+        <div class="order-card-summary">
+
+            <div>
+
+                <strong>
+                    {{ order.customer_name|default:'Unnamed customer' }}
+                </strong>
+
+                <p class="order-customer-email">
+                    {{ order.customer_email|default:'Not provided' }}
+                </p>
+
+                <p>
+                    {% if order.customer_id %}
+                        Registered customer
+                    {% else %}
+                        No linked account
+                    {% endif %}
+
+                    · {{ order.get_payment_method_display }}
+                </p>
+
+            </div>
+
+            <strong class="order-total">
+                €{{ order.total_price|floatformat:2 }}
+            </strong>
+
+        </div>
+
+            <div style="margin: 12px 0;">
+
+                <a href="{% url 'dashboard:order-detail' order.id %}"
+                class="dashboard-secondary-btn">
+
+                    Open Full Order →
+
+                </a>
+
+            </div>
+            <details class="order-details">
+                <summary>View Order Details</summary>
+                <div class="order-detail-grid">
+
+            <div>
+
+                <h4>Customer Information</h4>
+
+                <p>
+                    Name: {{ order.customer_name|default:'Not provided' }}
+                </p>
+
+                <p>
+                    Email: {{ order.customer_email|default:'Not provided' }}
+                </p>
+
+                <p>
+                    Phone: {{ order.customer_phone }}
+                </p>
+
+                <p>
+                    Address: {{ order.customer_address }}
+                </p>
+
+                {% if order.customer %}
+
+                    <p>
+                        Username: {{ order.customer.username }}
+                    </p>
+
+                {% endif %}
+
+                <p>
+                    Delivery: {{ order.get_delivery_time_display }}
+                </p>
+
+            </div>
+                <div><h4>Order Timeline</h4><p>Created: {{ order.created_at|localtime|date:'d/m/Y H:i' }}</p>{% if order.confirmed_at %}<p>Confirmed: {{ order.confirmed_at|localtime|date:'d/m/Y H:i' }}</p>{% endif %}{% if order.preparing_at %}<p>Preparing: {{ order.preparing_at|localtime|date:'d/m/Y H:i' }}</p>{% endif %}{% if order.ready_at %}<p>Ready: {{ order.ready_at|localtime|date:'d/m/Y H:i' }}</p>{% endif %}{% if order.completed_at %}<p>Completed: {{ order.completed_at|localtime|date:'d/m/Y H:i' }}</p>{% endif %}{% if order.cancelled_at %}<p>Cancelled: {{ order.cancelled_at|localtime|date:'d/m/Y H:i' }}</p>{% endif %}</div>
+                </div>
+                <div class="order-items-scroll"><table class="order-items-table"><thead><tr><th>Product</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead><tbody>{% for item in order.items.all %}<tr><td>{{ item.product.name }}</td><td>{{ item.quantity }}</td><td>€{{ item.unit_price|floatformat:2 }}</td><td>€{{ item.line_total|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="4">No order items.</td></tr>{% endfor %}</tbody></table></div>
+                <p class="order-details-total">Order total: €{{ order.total_price|floatformat:2 }}</p>
+            </details>
+            {% if order.available_actions %}
+            <div class="order-status-actions">
+                {% for action in order.available_actions %}
+                <form method="post" action="{% url 'dashboard:order-action' order.id %}"{% if action == 'cancelled' %} onsubmit="return confirm('Are you sure you want to cancel this order?');"{% endif %}>
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="{{ action }}">
+                    <button type="submit" class="order-action-button {{ action }}">
+                        {% if action == 'confirmed' %}Confirm Order
+                        {% elif action == 'preparing' %}Start Preparing
+                        {% elif action == 'ready' %}Mark Ready
+                        {% elif action == 'completed' %}Complete Order
+                        {% elif action == 'cancelled' %}Cancel Order
+                        {% endif %}
+                    </button>
+                </form>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="order-no-actions">No further actions available.</p>
+            {% endif %}
+        </article>
+        {% empty %}<div class="dashboard-empty-state">No orders match your filters.</div>{% endfor %}
+    </div>
+    {% if page_obj.has_other_pages %}
+    <nav class="order-pagination" aria-label="Order pages">
+        {% if page_obj.has_previous %}<a class="dashboard-secondary-btn" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}<a class="dashboard-secondary-btn" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+    </nav>
+    {% endif %}
+</section>
+{% endblock %}

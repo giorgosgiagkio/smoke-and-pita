@@ -1,0 +1,300 @@
+
+{% extends 'layout.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}
+    {% trans "Reservations" %} | SMOKE &amp; PITA
+{% endblock %}
+
+
+{% block content %}
+
+<section class="reservation-section">
+
+    <div class="reservation-header">
+
+        <p class="reservation-subtitle">
+            {% trans "GOOD FOOD. GREAT COMPANY." %}
+        </p>
+
+        <h1>{% trans "BOOK A TABLE" %}</h1>
+
+        <p>
+            {% trans "Reserve your table and enjoy authentic Greek flavours." %}
+        </p>
+
+    </div>
+
+
+    <div class="reservation-container">
+
+        <!-- RESERVATION INFORMATION -->
+
+        <div class="reservation-info-card">
+
+            <img
+                src="{% static 'images/hero3.png' %}"
+                alt="SMOKE & PITA"
+                class="reservation-image"
+            >
+
+            <h2>{% trans "Your Table Awaits" %}</h2>
+
+            <div class="reservation-info-item">
+
+                <span class="reservation-icon">◷</span>
+
+                <div>
+                    <h3>{% trans "Opening Hours" %}</h3>
+                    <p>{% trans "Monday - Sunday" %}</p>
+                    <p>12:00 - 00:00</p>
+                </div>
+
+            </div>
+
+
+            <div class="reservation-info-item">
+
+                <span class="reservation-icon">♙</span>
+
+                <div>
+                    <h3>{% trans "Group Size" %}</h3>
+                    <p>{% trans "1 - 6 guests" %}</p>
+                </div>
+
+            </div>
+
+
+            <div class="reservation-info-item">
+
+                <span class="reservation-icon">◷</span>
+
+                <div>
+                    <h3>{% trans "Reservation Duration" %}</h3>
+                    <p>{% trans "90 minutes" %}</p>
+                </div>
+
+            </div>
+
+
+            <div class="reservation-note">
+
+                <p>
+                    {% trans "For groups larger than 6 guests, please contact us directly." %}
+                </p>
+
+                <a href="{% url 'contact' %}">
+                    {% trans "CONTACT US" %} →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESERVATION FORM -->
+
+        <div class="reservation-form-card">
+
+            <h2>{% trans "Make a Reservation" %}</h2>
+
+            <form
+                id="reservation-form"
+                method="post"
+                action="{% url 'reservation-create' %}"
+                data-create-url="{% url 'reservation-create' %}"
+                data-availability-url="{% url 'reservation-availability' %}"
+            >
+
+                {% csrf_token %}
+
+                <div class="reservation-form-row">
+
+                    <div class="reservation-form-group">
+
+                        <label for="reservation-date">
+                            {% trans "Reservation Date" %}
+                        </label>
+
+                        <input
+                            type="date"
+                            id="reservation-date"
+                            name="date"
+                            min="{{ today }}"
+                            value="{{ today }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="reservation-form-group">
+
+                        <label for="reservation-guests">
+                            {% trans "Number of Guests" %}
+                        </label>
+
+                        <select
+                            id="reservation-guests"
+                            name="number_of_guests"
+                            required
+                        >
+                            <option value="1">1 Guest</option>
+                            <option value="2" selected>2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5 Guests</option>
+                            <option value="6">6 Guests</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DYNAMIC TIME SLOTS -->
+
+                <div class="reservation-form-group">
+
+                    <label>
+                        {% trans "Available Times" %}
+                    </label>
+
+                    <div id="time-slots" class="time-slots">
+
+                        <p class="slots-placeholder">
+                            {% trans "Select a date and number of guests." %}
+                        </p>
+
+                    </div>
+
+                    <input
+                        type="hidden"
+                        id="selected-start-time"
+                        name="start_time"
+                    >
+
+                </div>
+
+
+                <div class="reservation-divider"></div>
+
+
+                <div class="reservation-form-group">
+
+                    <label for="reservation-name">
+                        {% trans "Full Name" %}
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reservation-name"
+                        name="full_name"
+                        maxlength="150"
+                        placeholder="{% trans 'Your full name' %}"
+                        autocomplete="name"
+                        value="{{ user.get_full_name }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="reservation-form-group">
+
+                    <label for="reservation-email">
+                        {% trans "Email Address" %}
+                    </label>
+
+                    <input
+                        type="email"
+                        id="reservation-email"
+                        name="email"
+                        maxlength="254"
+                        placeholder="{% trans 'Your email address' %}"
+                        autocomplete="email"
+                        value="{{ user.email|default:'' }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="reservation-form-group">
+
+                    <label for="reservation-phone">
+                        {% trans "Phone Number" %}
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="reservation-phone"
+                        name="phone"
+                        maxlength="20"
+                        placeholder="{% trans 'Your phone number' %}"
+                        autocomplete="tel"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="reservation-form-group">
+
+                    <label for="reservation-requests">
+                        {% trans "Special Requests (Optional)" %}
+                    </label>
+
+                    <textarea
+                        id="reservation-requests"
+                        name="special_requests"
+                        rows="4"
+                        maxlength="1000"
+                        placeholder="{% trans 'Any special requests?' %}"
+                    ></textarea>
+
+                </div>
+
+
+                <p class="reservation-privacy">
+
+                    {% trans "Your information will be used to manage your reservation." %}
+
+                    <a href="{% url 'privacy_policy' %}">
+                        {% trans "Privacy Policy" %}
+                    </a>
+
+                </p>
+
+
+                <button
+                    type="submit"
+                    id="reservation-submit-btn"
+                    class="reservation-submit-btn"
+                    disabled
+                >
+                    {% trans "BOOK NOW" %}
+                </button>
+
+
+                <div
+                    id="reservation-feedback"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+{% block extra_js %}
+
+    <script src="{% static 'js/reservation.js' %}" defer></script>
+
+{% endblock %}

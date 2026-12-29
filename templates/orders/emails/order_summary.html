@@ -1,0 +1,63 @@
+
+<table role="presentation"
+       width="100%"
+       cellspacing="0"
+       cellpadding="0"
+       style="background-color:#303030; border-radius:8px; margin:25px 0;">
+
+    <tr>
+
+        <td colspan="2"
+            style="padding:20px; color:#D6AD55; font-size:18px; font-weight:bold;">
+
+            Order #{{ order.id }}
+
+        </td>
+
+    </tr>
+
+    {% for item in items %}
+
+        <tr>
+
+            <td style="padding:12px 20px; border-bottom:1px solid #444444; color:#ffffff;">
+
+                {{ item.quantity }} &times; {{ item.product.name }}
+
+            </td>
+
+            <td align="right"
+                style="padding:12px 20px; border-bottom:1px solid #444444; color:#ffffff;">
+
+                &euro;{{ item.line_total|floatformat:2 }}
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    <tr>
+
+        <td style="padding:20px; font-size:17px; font-weight:bold; color:#ffffff;">
+
+            TOTAL
+
+        </td>
+
+        <td align="right"
+            style="padding:20px; font-size:22px; font-weight:bold; color:#D6AD55;">
+
+            &euro;{{ order.total_price|floatformat:2 }}
+
+        </td>
+
+    </tr>
+
+</table>
+
+<p style="color:#BDBDBD; font-size:13px;">
+
+    Payment method: {{ order.get_payment_method_display }}
+
+</p>

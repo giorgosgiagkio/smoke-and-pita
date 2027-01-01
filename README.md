@@ -107,10 +107,6 @@ python manage.py test dashboard products
 
 The project includes tests for product translations, form validation, database integration and Django Admin functionality.
 
-## Security
-
-Sensitive credentials are managed through environment variables. Local databases, virtual environments and uploaded media files are excluded from version control.
-
 ## Future Improvements
 
 - Further internationalization improvements
